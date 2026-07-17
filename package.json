@@ -1,0 +1,29 @@
+{
+  "name": "project_athena",
+  "version": "1.0.0",
+  "description": "Project Athena is an offline digital escape room platform designed for educational events.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GauthamSH007/project_athena.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/GauthamSH007/project_athena/issues"
+  },
+  "homepage": "https://github.com/GauthamSH007/project_athena#readme",
+  "dependencies": {
+    "next": "^16.2.10",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {}
+}
