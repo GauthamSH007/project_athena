@@ -2,6 +2,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import AdminBackGuard from "@/components/adminBackGuard";
+import Leaderboard from "@/components/admin/leaderboard";
+import TeamManager from "@/components/admin/teamManager";
+import EventControl from "@/components/admin/eventControl";
 
 import {
   COOKIE_NAME,
@@ -84,6 +87,8 @@ export default async function AdminPage() {
             color: "inherit",
           }}
         >
+          <Leaderboard />
+
           <AdminCard
             title="Archive Manager"
             description="Manage user references"
@@ -95,20 +100,19 @@ export default async function AdminPage() {
           description="Manage user accounts."
         />
 
+        <TeamManager />
+
         <AdminCard
           title="Event Control"
           description="Reset progress or manage event state."
         />
-
-        <AdminCard
-          title="Leaderboard"
-          description="View team progress."
-        />
-
+        <EventControl />
+        
         <AdminCard
           title="System Status"
           description="Monitor the event."
         />
+
       </div>
     </main>
   );

@@ -30,3 +30,61 @@ model ArchiveItem {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @default(now()) @updatedAt
 }
+
+model Team {
+  id           Int            @id @default(autoincrement())
+
+  displayName  String
+  username     String         @unique
+  password     String
+
+  createdAt    DateTime       @default(now())
+
+  progress     TeamProgress?
+  sessions     Session[]
+}
+
+model TeamProgress {
+  id               Int       @id @default(autoincrement())
+
+  teamId           Int       @unique
+  team             Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  highestUnlocked  Int       @default(1)
+  currentPuzzle    Int       @default(1)
+
+  finished         Boolean   @default(false)
+
+  finishTime       DateTime?
+
+  updatedAt        DateTime  @updatedAt
+}
+
+model Session {
+  id         Int       @id @default(autoincrement())
+
+  token      String    @unique
+
+  expiresAt  DateTime
+
+  createdAt  DateTime  @default(now())
+
+  lastSeen   DateTime  @default(now())
+
+  teamId      Int
+  team        Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+}
+
+model EventState {
+  id           Int      @id @default(1)
+
+  isLive       Boolean  @default(false)
+
+  isPaused     Boolean  @default(false)
+
+  ended        Boolean  @default(false)
+
+  announcement String?
+
+  updatedAt    DateTime @updatedAt
+}

@@ -10,8 +10,10 @@ import {
 type GameContextType = {
   currentPuzzle: number;
   highestUnlocked: number;
-  goToPuzzle: (puzzle: number) => void;
-  unlockPuzzle: (puzzleId: number) => boolean;
+  loading: boolean;
+
+  refreshProgress: () => Promise<void>;
+  goToPuzzle: (puzzle: number) => Promise<void>;
 };
 
 const GameContext = createContext<GameContextType | null>(null);
@@ -21,61 +23,51 @@ export function GameProvider({
 }: {
   children: React.ReactNode;
 }) {
+
+  const [loading, setLoading] = useState(true);
+
   const [currentPuzzle, setCurrentPuzzle] = useState(1);
+
   const [highestUnlocked, setHighestUnlocked] = useState(1);
-  const [loaded, setLoaded] = useState(false);
 
-  // Load saved progress
-  useEffect(() => {
-    const saved = localStorage.getItem("athena_progress");
+  async function refreshProgress() {
+    try {
+      const response = await fetch("/api/progress", {
+        cache: "no-store",
+      });
 
-    if (saved) {
-      try {
-        const progress = JSON.parse(saved);
-
-        const savedHighest = Number(progress.highestUnlocked);
-
-        if (
-          savedHighest >= 1 &&
-          savedHighest <= 8
-        ) {
-          setHighestUnlocked(savedHighest);
-          setCurrentPuzzle(savedHighest);
-        }
-      } catch {
-        console.error("Invalid saved Athena progress.");
+      if (!response.ok) {
+        return;
       }
-    }
 
-    setLoaded(true);
-  }, []);
+      const progress = await response.json();
 
-  // Save progress
-  useEffect(() => {
-    if (!loaded) return;
-
-    localStorage.setItem(
-      "athena_progress",
-      JSON.stringify({
-        highestUnlocked,
-        currentPuzzle,
-      })
-    );
-  }, [highestUnlocked, currentPuzzle, loaded]);
-
-  // Allow navigation only to unlocked puzzles
-  function goToPuzzle(puzzle: number) {
-    if (
-      puzzle >= 1 &&
-      puzzle <= highestUnlocked &&
-      puzzle <= 8
-    ) {
-      setCurrentPuzzle(puzzle);
+      setCurrentPuzzle(progress.currentPuzzle);
+      setHighestUnlocked(progress.highestUnlocked);
+    } finally {
+      setLoading(false);
     }
   }
 
-  // Unlock the next puzzle AND move to it. Only the latest unlocked puzzle can unlock the next one.
-  function unlockPuzzle(puzzleId: number) {
+  useEffect(() => {
+    refreshProgress();
+  }, []);
+
+  async function goToPuzzle(puzzle: number) {
+    if (
+      puzzle < 1 ||
+      puzzle > highestUnlocked
+    ) {
+      return;
+    }
+
+    setCurrentPuzzle(puzzle);
+  }
+
+  /*async function unlockPuzzle(
+    puzzleId: number
+  ) {
+
     if (puzzleId !== highestUnlocked) {
       return false;
     }
@@ -84,15 +76,42 @@ export function GameProvider({
       return false;
     }
 
-    const nextPuzzle = highestUnlocked + 1;
+    const nextPuzzle =
+      highestUnlocked + 1;
+
+    const finished =
+      nextPuzzle === 8;
+
+    await fetch("/api/progress", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+      },
+
+      body: JSON.stringify({
+
+        highestUnlocked: nextPuzzle,
+
+        currentPuzzle: nextPuzzle,
+
+        finished,
+
+        finishTime: finished
+          ? new Date()
+          : null,
+
+      }),
+    });
 
     setHighestUnlocked(nextPuzzle);
+
     setCurrentPuzzle(nextPuzzle);
 
     return true;
-  }
+  }*/
 
-  if (!loaded) {
+  if (loading) {
     return null;
   }
 
@@ -101,8 +120,11 @@ export function GameProvider({
       value={{
         currentPuzzle,
         highestUnlocked,
+        loading,
+
+        refreshProgress,
+
         goToPuzzle,
-        unlockPuzzle,
       }}
     >
       {children}
@@ -111,10 +133,14 @@ export function GameProvider({
 }
 
 export function useGame() {
-  const context = useContext(GameContext);
+
+  const context =
+    useContext(GameContext);
 
   if (!context) {
-    throw new Error("GameProvider missing");
+    throw new Error(
+      "GameProvider missing"
+    );
   }
 
   return context;

@@ -158,15 +158,15 @@ export default function Crossword() {
 
       {/* HEADER */}
       <div>
-        <p className="text-sm tracking-[0.3em] text-slate-400">
+        <p className="text-sm font-semibold tracking-[0.3em] text-blue-950">
           MEMORY FRAGMENT 01
         </p>
 
-        <h1 className="mt-2 text-4xl font-bold">
+        <h1 className="mt-2 text-4xl font-bold text-blue-950">
           The Whispering Crossword
         </h1>
 
-        <p className="mt-4 max-w-3xl text-slate-500">
+        <p className="mt-4 max-w-3xl text-blue-950">
           Complete the crossword using the clues recovered
           from the damaged archive. The highlighted cells reveal
           the key required to restore the next memory.
@@ -177,7 +177,7 @@ export default function Crossword() {
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
 
         {/* GRID */}
-        <div className="overflow-auto rounded-2xl border p-6">
+        <div className="overflow-auto rounded-2xl border border-slate-300 bg-slate-50 p-6">
 
           <div
             className="mx-auto grid w-max"
@@ -222,7 +222,7 @@ export default function Crossword() {
                 >
 
                   {cell.number && (
-                    <span className="absolute left-1 top-0 text-[10px] font-semibold text-slate-600">
+                    <span className="absolute left-1 top-0 text-[10px] font-semibold text-blue-950">
                       {cell.number}
                     </span>
                   )}
@@ -237,7 +237,7 @@ export default function Crossword() {
                       )
                     }
                     maxLength={1}
-                    className="h-full w-full bg-transparent text-center text-xl font-bold uppercase outline-none text-slate-600"
+                    className="h-full w-full bg-transparent text-center text-xl font-bold uppercase outline-none text-blue-950"
                   />
 
                 </div>
@@ -249,15 +249,15 @@ export default function Crossword() {
           {/* EXTRACTION */}
           <div className="mt-8 rounded-xl border border-yellow-400 bg-yellow-50 p-4">
 
-            <p className="text-sm font-semibold text-slate-600">
+            <p className="text-sm font-semibold text-blue-950">
               RECOVERED LETTER FRAGMENTS
             </p>
 
-            <p className="mt-2 font-mono text-2xl tracking-[0.5em] text-slate-600">
+            <p className="mt-2 font-mono text-2xl tracking-[0.5em] text-blue-950">
               {extractionLetters.join("")}
             </p>
 
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-blue-950">
               The highlighted cells contain the fragments of the next key.
               Rearrange them into a meaningful word and enter it below.
             </p>
@@ -267,9 +267,9 @@ export default function Crossword() {
         </div>
 
         {/* CLUES */}
-        <aside className="rounded-2xl border p-6">
+        <aside className="rounded-2xl border border-slate-300 bg-slate-50 p-6">
 
-          <h2 className="text-xl font-semibold">
+          <h2 className="text-xl font-semibold text-blue-950">
             Clues
           </h2>
 
@@ -278,7 +278,7 @@ export default function Crossword() {
             {clues.map(([number, clue]) => (
               <div key={number}>
 
-                <p className="text-sm font-semibold">
+                <p className="text-sm font-semibold text-blue-950">
                   {number}. {clue}
                 </p>
 

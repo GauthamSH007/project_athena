@@ -83,15 +83,15 @@ export default function Logic() {
   return (
     <section className="space-y-8">
       <div>
-        <p className="text-sm tracking-[0.3em] text-slate-400">
+        <p className="text-sm tracking-[0.3em] text-blue-950">
           MEMORY FRAGMENT 06
         </p>
 
-        <h1 className="mt-2 text-4xl font-bold">
+        <h1 className="mt-2 text-4xl font-bold text-blue-950">
           The Circuit of Life Support
         </h1>
 
-        <p className="mt-4 max-w-3xl text-slate-400">
+        <p className="mt-4 max-w-3xl text-blue-950">
           Three damaged logic circuits remain active. Trace
           every signal and determine the outputs A, B, C and D
           for each circuit.
@@ -99,16 +99,16 @@ export default function Logic() {
       </div>
 
       <div className="rounded-2xl border border-amber-300 bg-amber-50 p-6">
-        <h2 className="text-xl font-semibold text-slate-700">
+        <h2 className="text-xl font-semibold text-blue-950">
           Mission
         </h2>
 
-        <p className="mt-3 text-slate-600">
+        <p className="mt-3 text-blue-950">
           Enter only <strong>0</strong> or <strong>1</strong> for
           each output.
         </p>
 
-        <p className="mt-3 text-sm font-semibold text-slate-600">
+        <p className="mt-3 text-sm font-semibold text-blue-950">
           Search the Archives for AND, OR and NOT truth tables
           if needed.
         </p>
@@ -119,11 +119,11 @@ export default function Logic() {
           key={challenge.id}
           className="rounded-2xl border border-slate-300 p-6"
         >
-          <h2 className="text-xl font-semibold">
+          <h2 className="text-xl font-semibold text-blue-950">
             {challenge.title}
           </h2>
 
-          <p className="mt-3 text-slate-400">
+          <p className="mt-3 text-blue-950">
             {challenge.description}
           </p>
 
@@ -143,7 +143,7 @@ export default function Logic() {
                 key={output}
                 className="rounded-xl border p-4 text-center"
               >
-                <span className="block text-sm font-semibold text-slate-400">
+                <span className="block text-sm font-semibold text-blue-950">
                   Output {output}
                 </span>
 
@@ -158,7 +158,7 @@ export default function Logic() {
                   }
                   inputMode="numeric"
                   maxLength={1}
-                  className="mt-3 w-full rounded-lg border p-3 text-center text-xl font-bold text-slate-600 outline-none"
+                  className="mt-3 w-full rounded-lg border p-3 text-center text-xl font-bold text-blue-950 outline-none"
                 />
               </label>
             ))}
@@ -167,11 +167,11 @@ export default function Logic() {
       ))}
 
       <div className="rounded-2xl border border-yellow-400 bg-yellow-50 p-6">
-        <h2 className="text-xl font-semibold text-slate-700">
+        <h2 className="text-xl font-semibold text-blue-950">
           Final Extraction
         </h2>
 
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-blue-950">
           The outputs are rearranged according to the recovered
           extraction pattern.
         </p>
@@ -180,7 +180,7 @@ export default function Logic() {
           {extraction}
         </div>
 
-        <p className="mt-3 text-sm text-slate-600">
+        <p className="mt-3 text-sm text-blue-950">
           Copy the completed extraction and enter it in the
           verification box below.
         </p>

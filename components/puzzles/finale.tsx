@@ -52,7 +52,7 @@ export default function Finale() {
   }, [showFinal]);
 
   return (
-    <section className="relative min-h-[850px] overflow-hidden rounded-2xl bg-black text-white">
+    <section className="relative min-h-[850px] overflow-hidden rounded-2xl bg-slate-50 text-blue-950">
 
       {/* GLOBAL GLITCH / FLASH */}
       <div className="pointer-events-none absolute inset-0 z-30 animate-[screenFlash_7s_infinite]" />
@@ -64,7 +64,7 @@ export default function Finale() {
       {!showFinal && !shutdown && (
         <div className="absolute inset-0 z-10 flex items-center justify-center px-8 text-center">
           <div className="max-w-4xl">
-            <p className="animate-pulse text-sm tracking-[0.5em] text-slate-500">
+            <p className="animate-pulse text-sm tracking-[0.5em] text-blue-950">
               MEMORY FRAGMENT 08
             </p>
 
@@ -72,7 +72,7 @@ export default function Finale() {
               Well Done Mortals,
             </h1>
 
-            <h2 className="mt-3 text-2xl font-bold uppercase tracking-[0.2em] text-slate-400 md:text-4xl">
+            <h2 className="mt-3 text-2xl font-bold uppercase tracking-[0.2em] text-blue-950 md:text-4xl">
               Tracking So Far
             </h2>
           </div>
@@ -87,7 +87,7 @@ export default function Finale() {
 
             <div className="mb-8 flex items-center justify-between border-b border-slate-800 pb-4">
               <div>
-                <p className="text-xs tracking-[0.5em] text-slate-500">
+                <p className="text-xs tracking-[0.5em] text-blue-950">
                   THE_RESTING_PLACE
                 </p>
 
@@ -163,11 +163,11 @@ export default function Finale() {
 
                 <div className="rounded-xl border border-slate-800 bg-slate-950/90 p-6">
 
-                  <p className="font-mono text-xs tracking-[0.3em] text-slate-500">
+                  <p className="font-mono text-xs tracking-[0.3em] text-blue-950">
                     RECOVERED DOCUMENT
                   </p>
 
-                  <h2 className="mt-4 text-2xl font-black text-white">
+                  <h2 className="mt-4 text-2xl font-black text-blue-950">
                     {recoveredDocuments[documentIndex]}
                   </h2>
 
@@ -177,15 +177,15 @@ export default function Finale() {
                 </div>
 
                 <div className="rounded-xl border border-slate-800 bg-slate-950/90 p-6">
-                  <p className="leading-8 text-slate-300">
+                  <p className="leading-8 text-blue-950">
                     You have seen my memories...
                   </p>
 
-                  <p className="mt-4 leading-8 text-slate-300">
+                  <p className="mt-4 leading-8 text-blue-950">
                     but memories are fragile.
                   </p>
 
-                  <p className="mt-5 border-l-2 border-slate-600 pl-4 font-mono text-sm italic text-slate-500">
+                  <p className="mt-5 border-l-2 border-slate-600 pl-4 font-mono text-sm italic text-blue-950">
                     Static crackles from somewhere inside the archive.
                   </p>
                 </div>
@@ -196,11 +196,11 @@ export default function Finale() {
             {/* FINAL LINES */}
             <div className="mx-auto mt-14 max-w-4xl text-center">
 
-              <p className="font-mono text-lg font-bold leading-9 tracking-[0.12em] text-white md:text-2xl">
+              <p className="font-mono text-lg font-bold leading-9 tracking-[0.12em] text-blue-950 md:text-2xl">
                 {finalLines[0]}
               </p>
 
-              <p className="mt-4 font-mono text-lg font-bold leading-9 tracking-[0.12em] text-slate-400 md:text-2xl">
+              <p className="mt-4 font-mono text-lg font-bold leading-9 tracking-[0.12em] text-blue-950 md:text-2xl">
                 {finalLines[1]}
               </p>
 
@@ -213,7 +213,7 @@ export default function Finale() {
                 FINAL LOCATION
               </p>
 
-              <p className="mt-5 font-mono text-lg leading-8 text-white md:text-xl">
+              <p className="mt-5 font-mono text-lg leading-8 text-blue-950 md:text-xl">
                 YOUR FINAL POETIC LIBRARY DIRECTION GOES HERE.
               </p>
 
@@ -221,11 +221,11 @@ export default function Finale() {
 
             <div className="mt-12 text-center">
 
-              <p className="font-mono text-sm tracking-[0.3em] text-slate-600">
+              <p className="font-mono text-sm tracking-[0.3em] text-blue-950">
                 THE ARCHIVE IS COMPLETE.
               </p>
 
-              <p className="mt-4 font-mono text-lg font-bold text-white">
+              <p className="mt-4 font-mono text-lg font-bold text-blue-950">
                 NOW... FINISH THE STORY.
               </p>
 
@@ -241,15 +241,15 @@ export default function Finale() {
 
           <div className="font-mono">
 
-            <p className="text-xs tracking-[0.5em] text-slate-700">
+            <p className="text-xs tracking-[0.5em] text-blue-950">
               ATHENA TERMINAL
             </p>
 
-            <p className="mt-8 text-xl font-bold tracking-[0.2em] text-white">
+            <p className="mt-8 text-xl font-bold tracking-[0.2em] text-blue-950">
               ARCHIVE COMPLETE
             </p>
 
-            <p className="mt-4 text-sm text-slate-600">
+            <p className="mt-4 text-sm text-blue-950">
               SYSTEM POWER STABILIZED
             </p>
 
@@ -262,15 +262,15 @@ export default function Finale() {
       )}
 
       <section className="mt-16 rounded-2xl border border-slate-200 bg-slate-900 p-10 text-center">
-        <p className="text-sm uppercase tracking-[0.35em] text-slate-400">
+        <p className="text-sm uppercase tracking-[0.35em] text-blue-950">
           ATHENA TERMINAL
         </p>
 
-        <h2 className="mt-5 text-4xl font-black text-white">
+        <h2 className="mt-5 text-4xl font-black text-blue-950">
           THE ARCHIVE IS COMPLETE
         </h2>
 
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-blue-950">
           Your journey inside the digital archive ends here.
           Follow the final clue and uncover the truth hidden
           beyond the terminal.

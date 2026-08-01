@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Cookies from "js-cookie";
 
 export default function AuthGuard({
   children,
@@ -10,14 +9,34 @@ export default function AuthGuard({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const loggedIn = Cookies.get("athena_logged_in");
+    async function verify() {
+      try {
+        const response = await fetch("/api/auth/me");
 
-    if (!loggedIn) {
-      router.replace("/login");
+        if (!response.ok) {
+          router.replace("/login");
+          return;
+        }
+
+        setLoading(false);
+      } catch {
+        router.replace("/login");
+      }
     }
+
+    verify();
   }, [router]);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        Verifying session...
+      </div>
+    );
+  }
 
   return <>{children}</>;
 }

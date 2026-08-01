@@ -10,4 +10,8 @@
  */
 export type * from './models/Puzzle'
 export type * from './models/ArchiveItem'
+export type * from './models/Team'
+export type * from './models/TeamProgress'
+export type * from './models/Session'
+export type * from './models/EventState'
 export type * from './commonInputTypes'

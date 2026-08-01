@@ -51,3 +51,23 @@ export type Puzzle = Prisma.PuzzleModel
  * 
  */
 export type ArchiveItem = Prisma.ArchiveItemModel
+/**
+ * Model Team
+ * 
+ */
+export type Team = Prisma.TeamModel
+/**
+ * Model TeamProgress
+ * 
+ */
+export type TeamProgress = Prisma.TeamProgressModel
+/**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
+/**
+ * Model EventState
+ * 
+ */
+export type EventState = Prisma.EventStateModel

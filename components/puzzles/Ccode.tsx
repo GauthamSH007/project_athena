@@ -95,15 +95,15 @@ int main()
   return (
     <section className="space-y-8">
       <div>
-        <p className="text-sm tracking-[0.3em] text-slate-400">
+        <p className="text-sm tracking-[0.3em] text-blue-950">
           MEMORY FRAGMENT 04
         </p>
 
-        <h1 className="mt-2 text-4xl font-bold">
+        <h1 className="mt-2 text-4xl font-bold text-blue-950">
           The Corrupted Terminal
         </h1>
 
-        <p className="mt-4 max-w-3xl text-slate-400">
+        <p className="mt-4 max-w-3xl text-blue-950">
           A fragment of source code has been recovered from the
           archive. Five separate mechanisms hide five words.
           Decode them in order and reconstruct the final message.
@@ -116,7 +116,7 @@ int main()
             ATHENA_TERMINAL
           </span>
 
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-blue-950">
             C SOURCE RECOVERED
           </span>
         </div>
@@ -132,7 +132,7 @@ int main()
             Section 1 — Array Lookup
           </h2>
 
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-blue-950">
             Use the values in <code>pos[]</code> to select
             characters from <code>ch[]</code>.
           </p>
@@ -143,7 +143,7 @@ int main()
             Section 2 — ASCII Math
           </h2>
 
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-blue-950">
             Evaluate the character arithmetic and recover the
             shifted letters.
           </p>
@@ -154,7 +154,7 @@ int main()
             Section 3 — Decimal ASCII
           </h2>
 
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-blue-950">
             Calculate the decimal values and use the supplied
             ASCII reference.
           </p>
@@ -165,7 +165,7 @@ int main()
             Section 4 — Matrix Navigation
           </h2>
 
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-blue-950">
             Follow each <code>grid[row][column]</code> lookup.
           </p>
         </div>
@@ -175,7 +175,7 @@ int main()
             Section 5 — Binary-Style Output
           </h2>
 
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-blue-950">
             Calculate each output and use the binary column of
             your ASCII reference to decode the final word.
           </p>
@@ -183,11 +183,11 @@ int main()
       </div>
 
       <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
-        <h2 className="font-semibold text-slate-700">
+        <h2 className="font-semibold text-blue-950">
           Final Extraction
         </h2>
 
-        <p className="mt-2 text-slate-400">
+        <p className="mt-2 text-blue-950">
           Combine the five decoded words in Section 1 through
           Section 5, in order.
         </p>

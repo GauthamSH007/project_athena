@@ -37,14 +37,14 @@ export default function Navbar() {
 
           <Link
             href="/dashboard"
-            className={navClass(pathname === "/dashboard")} transition-colors duration-200
+            className={navClass(pathname === "/dashboard")}
           >
             Home
           </Link>
 
           <Link
             href="/archive"
-            className={navClass(pathname.startsWith("/archive"))} transition-colors duration-200
+            className={navClass(pathname.startsWith("/archive"))} 
           >
             Archives
           </Link>

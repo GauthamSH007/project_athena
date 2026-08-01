@@ -8,17 +8,17 @@ export default function Stegano() {
 
       {/* HEADER */}
       <div>
-        <p className="text-sm tracking-[0.3em] text-slate-400">
+        <p className="text-sm tracking-[0.3em] text-blue-950">
           MEMORY FRAGMENT 07
         </p>
 
-        <h1 className="mt-2 text-4xl font-bold">
+        <h1 className="mt-2 text-4xl font-bold text-blue-950">
           The Spectral Image
         </h1>
       </div>
 
       {/* STORY */}
-      <div className="rounded-2xl border border-slate-300 bg-slate-950 p-7 text-slate-200">
+      <div className="rounded-2xl border border-slate-300 bg-slate-50 p-7 text-blue-950">
 
         <p className="leading-8">
           Memory_07 opens to a single, faded black-and-white
@@ -38,7 +38,7 @@ export default function Stegano() {
           no shadow.
         </p>
 
-        <p className="mt-5 border-l-2 border-slate-500 pl-5 italic text-slate-400">
+        <p className="mt-5 border-l-2 border-slate-500 pl-5 italic text-blue-950">
           Static crackles as the ghost whispers:
           <br />
           "Memories fade... Photographs don't."
@@ -60,7 +60,7 @@ export default function Stegano() {
           micro-imperfections across the visual matrix.
         </p>
 
-        <p className="mt-5 border-l-2 border-slate-500 pl-5 italic text-slate-400">
+        <p className="mt-5 border-l-2 border-slate-500 pl-5 italic text-blue-950">
           The ghost breaks its silence one last time:
           <br />
           "Some memories aren't stored in what you can see...
@@ -95,15 +95,15 @@ export default function Stegano() {
       {/* HINT */}
       <div className="rounded-2xl border border-amber-300 bg-amber-50 p-6">
 
-        <h2 className="text-xl font-semibold text-slate-700">
+        <h2 className="text-xl font-semibold text-blue-950">
           Hint
         </h2>
 
-        <p className="mt-4 text-slate-700">
+        <p className="mt-4 text-blue-950">
           The secret isn't only in what you can see.
         </p>
 
-        <p className="mt-2 text-slate-700">
+        <p className="mt-2 text-blue-950">
           Sometimes there is more hidden with the picture than
           inside it.
         </p>
@@ -117,7 +117,7 @@ export default function Stegano() {
           Help Yourself
         </h2>
 
-        <p className="mt-3 text-slate-400">
+        <p className="mt-3 text-blue-950">
           Search the Archives for material related to:
         </p>
 
@@ -132,7 +132,7 @@ export default function Stegano() {
           ].map((item) => (
             <span
               key={item}
-              className="rounded-full border border-slate-300 px-4 py-2 text-sm text-slate-400"
+              className="rounded-full border border-slate-300 px-4 py-2 text-sm text-blue-950"
             >
               {item}
             </span>
@@ -148,7 +148,7 @@ export default function Stegano() {
           Objective
         </h2>
 
-        <p className="mt-3 text-sm text-slate-400">
+        <p className="mt-3 text-sm text-blue-950">
           Enter the recovered message in the verification box to the Finale.
         </p>
 

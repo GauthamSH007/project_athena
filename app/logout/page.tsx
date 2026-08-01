@@ -2,16 +2,23 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Cookies from "js-cookie";
 
 export default function LogoutPage() {
   const router = useRouter();
 
   useEffect(() => {
-    Cookies.remove("athena_logged_in");
-    Cookies.remove("team_name");
+    async function handleLogout() {
+      try {
+        await fetch("/api/auth/logout", {
+          method: "POST",
+        });
+      } finally {
+        // Always return to login even if the API fails.
+        router.replace("/login");
+      }
+    }
 
-    router.replace("/login");
+    handleLogout();
   }, [router]);
 
   return (

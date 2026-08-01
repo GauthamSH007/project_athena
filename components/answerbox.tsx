@@ -12,7 +12,7 @@ export default function AnswerBox({ puzzle }: Props) {
     const [answer, setAnswer] = useState("");
     const [message, setMessage] = useState("");
     const [success, setSuccess] = useState(false);
-    const {unlockPuzzle,highestUnlocked,} = useGame();
+    const { refreshProgress } = useGame();
     
     async function verify() {
         setMessage("Checking archive...");
@@ -39,18 +39,23 @@ export default function AnswerBox({ puzzle }: Props) {
             }
 
             if (data.correct) {
-                if (puzzle !== highestUnlocked) {
+
+                if (data.newlyUnlocked) {
+                    setSuccess(true);
+                    setMessage("🎊 The spirit accepts your answer...");
+                }else {
+                    setSuccess(false);
                     setMessage("❗ Memory already restored.");
-                    return;
                 }
-                setSuccess(true);
-                setMessage("🎊 The spirit accepts your answer...");
-            } 
-            else {
-            setSuccess(false);
-            setMessage("👽 The spirit rejects your answer...");
+            }else {
+                setSuccess(false);
+                setMessage(
+                    data.message ??
+                    "👽 The spirit rejects your answer..."
+                );
             }
-        } catch {
+        } 
+        catch {
             setMessage("❌ Unable to contact the archive.");
         }
     }
@@ -58,8 +63,8 @@ export default function AnswerBox({ puzzle }: Props) {
     if (success) {
         return (
             <MemoryRestore
-            onComplete={() => {
-                unlockPuzzle(puzzle);
+            onComplete={async () => {
+                await refreshProgress();
 
                 setSuccess(false);
                 setAnswer("");
@@ -70,33 +75,6 @@ export default function AnswerBox({ puzzle }: Props) {
     }
 
     return (
-        /*<div style={{ marginTop: "40px" }}>
-            <h3>Enter the Fragment</h3>
-
-            <input
-                value={answer}
-                onChange={(e) => setAnswer(e.target.value)}
-                placeholder="key"
-                style={{
-                    padding: "12px",
-                    width: "300px",
-                }}
-            />
-
-            <br />
-
-            <button
-                onClick={verify}
-                style={{
-                    marginTop: "15px",
-                    padding: "10px 30px",
-                }}
-            >
-                Verify
-            </button>
-
-            <p>{message}</p>
-        </div>*/
         <div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
 
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-slate-400">
@@ -155,7 +133,9 @@ export default function AnswerBox({ puzzle }: Props) {
             >
                 VERIFY MEMORY
             </button>
-
+            <p className="mt-4 text-center text-sm text-slate-600">
+                {message}
+            </p>
         </div>
     );
 }

@@ -52,7 +52,11 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Puzzle: 'Puzzle',
-  ArchiveItem: 'ArchiveItem'
+  ArchiveItem: 'ArchiveItem',
+  Team: 'Team',
+  TeamProgress: 'TeamProgress',
+  Session: 'Session',
+  EventState: 'EventState'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -93,10 +97,66 @@ export const ArchiveItemScalarFieldEnum = {
 export type ArchiveItemScalarFieldEnum = (typeof ArchiveItemScalarFieldEnum)[keyof typeof ArchiveItemScalarFieldEnum]
 
 
+export const TeamScalarFieldEnum = {
+  id: 'id',
+  displayName: 'displayName',
+  username: 'username',
+  password: 'password',
+  createdAt: 'createdAt'
+} as const
+
+export type TeamScalarFieldEnum = (typeof TeamScalarFieldEnum)[keyof typeof TeamScalarFieldEnum]
+
+
+export const TeamProgressScalarFieldEnum = {
+  id: 'id',
+  teamId: 'teamId',
+  highestUnlocked: 'highestUnlocked',
+  currentPuzzle: 'currentPuzzle',
+  finished: 'finished',
+  finishTime: 'finishTime',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TeamProgressScalarFieldEnum = (typeof TeamProgressScalarFieldEnum)[keyof typeof TeamProgressScalarFieldEnum]
+
+
+export const SessionScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  lastSeen: 'lastSeen',
+  teamId: 'teamId'
+} as const
+
+export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const EventStateScalarFieldEnum = {
+  id: 'id',
+  isLive: 'isLive',
+  isPaused: 'isPaused',
+  ended: 'ended',
+  announcement: 'announcement',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EventStateScalarFieldEnum = (typeof EventStateScalarFieldEnum)[keyof typeof EventStateScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

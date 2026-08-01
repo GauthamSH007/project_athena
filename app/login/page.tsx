@@ -2,37 +2,43 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Cookies from "js-cookie";
 
 export default function LoginPage() {
   const router = useRouter();
 
-  const [teamName, setTeamName] = useState("");
+  const [username, setTeamName] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  function handleLogin(e: React.FormEvent) {
+  async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
 
-    // CHANGE THIS PASSWORD
-    if (password === "gp123") {
-      Cookies.set("athena_logged_in", "true", {
-        expires: 1,
-      });
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        username,
+        password,
+      }),
+    });
 
-      Cookies.set("TeamName", teamName);
+    const data = await response.json();
 
-      router.push("/dashboard");
-    } else {
-      setError("Invalid credentials.");
+    if (!response.ok) {
+      setError(data.message);
+      return;
     }
+
+    router.push("/dashboard");
   }
 
   return (
     <div
       className="min-h-screen bg-cover bg-center"
       style={{
-        backgroundImage: "url('/images/login.png')",
+        backgroundImage: "url('/images/login.jpg')",
       }}
     >
       <div className="flex min-h-screen items-center justify-end px-8 md:px-20">
@@ -41,15 +47,6 @@ export default function LoginPage() {
 
         <div className="w-full max-w-md rounded-3xl border border-white/20 bg-black/40 p-10 shadow-2xl backdrop-blur-xl">
 
-          {/* Logo */}
-
-          <div className="flex justify-center">
-            <img
-              src="/logos/ndli.png"
-              alt="Project Athena"
-              className="h-16 object-contain"
-            />
-          </div>
 
           {/* Heading */}
 
@@ -84,7 +81,7 @@ export default function LoginPage() {
             <input
               type="text"
               placeholder="TeamName"
-              value={teamName}
+              value={username}
               onChange={(e) => setTeamName(e.target.value)}
               required
               className="w-full rounded-xl border border-white/20 bg-black/20 px-5 py-4 text-white placeholder:text-white/50 outline-none transition focus:border-white/50"
