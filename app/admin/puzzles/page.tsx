@@ -1,7 +1,15 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
 import { prisma } from "@/lib/prisma";
 
 export default async function PuzzleManager() {
+  const admin = await getCurrentAdmin();
+
+  if (!admin) {
+    redirect("/admin/login");
+  }
+
   const puzzles = await prisma.puzzle.findMany({
     orderBy: {
       id: "asc",

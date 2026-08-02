@@ -88,3 +88,15 @@ model EventState {
 
   updatedAt    DateTime @updatedAt
 }
+
+model AdminSession {
+  id         Int      @id @default(autoincrement())
+
+  token      String   @unique
+
+  expiresAt  DateTime
+
+  createdAt  DateTime @default(now())
+
+  lastSeen   DateTime @default(now())
+}

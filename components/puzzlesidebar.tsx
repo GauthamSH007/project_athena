@@ -1,6 +1,7 @@
 "use client";
 
 import { useGame } from "@/lib/gamecontext";
+import Image from "next/image";
 import Link from "next/link";
 
 export default function PuzzleSidebar() {
@@ -16,9 +17,11 @@ export default function PuzzleSidebar() {
       {/* LOGO */}
       <div className="flex h-24 items-center justify-center border-b border-slate-200 px-6">
         <Link href="/dashboard">
-          <img
+          <Image
             src="/logos/ndli.png"
             alt="Project Athena"
+            width={200}
+            height={56}
             className="max-h-14 max-w-full object-contain"
           />
         </Link>

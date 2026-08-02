@@ -16,28 +16,14 @@ type Team = {
 export default function Leaderboard() {
   const [teams, setTeams] = useState<Team[]>([]);
 
-  async function loadLeaderboard() {
-    const response = await fetch(
-      "/api/admin/leaderboard",
-      {
-        cache: "no-store",
-      }
-    );
-
-    if (!response.ok) return;
-
-    setTeams(await response.json());
-  }
-
   useEffect(() => {
-    loadLeaderboard();
+    const source = new EventSource("/api/admin/leaderboard/stream");
 
-    const interval = setInterval(
-      loadLeaderboard,
-      5000
-    );
+    source.onmessage = (event) => {
+      setTeams(JSON.parse(event.data) as Team[]);
+    };
 
-    return () => clearInterval(interval);
+    return () => source.close();
   }, []);
 
   return (

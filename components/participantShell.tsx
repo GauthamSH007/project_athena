@@ -3,6 +3,7 @@
 import PuzzleSidebar from "@/components/puzzlesidebar";
 import Navbar from "@/components/navbar";
 import AuthGuard from "@/components/authGuard";
+import EventGuard from "./eventGuard";
 
 type Props = {
   children: React.ReactNode;
@@ -13,6 +14,7 @@ export default function ParticipantShell({
 }: Props) {
   return (
     <AuthGuard>
+      <EventGuard>
       <div className="min-h-screen bg-slate-50">
 
         <div className="flex min-h-screen">
@@ -33,6 +35,7 @@ export default function ParticipantShell({
             </div>
         </div>
      </div>
+    </EventGuard>
     </AuthGuard>
   );
 }

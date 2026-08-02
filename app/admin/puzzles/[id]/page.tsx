@@ -1,4 +1,6 @@
 import { prisma } from "@/lib/prisma";
+import { redirect } from "next/navigation";
+import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
 import PuzzleEditor from "@/components/puzzleeditor";
 
 type Props = {
@@ -10,6 +12,12 @@ type Props = {
 };
 
 export default async function EditPuzzle({ params }: Props) {
+    const admin = await getCurrentAdmin();
+
+    if (!admin) {
+        redirect("/admin/login");
+    }
+
     const resolvedParams = await params;
 
     const puzzle = await prisma.puzzle.findUnique({

@@ -1,11 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { cookies } from "next/headers";
-import {
-  COOKIE_NAME,
-  isValidAdminToken,
-} from "@/lib/admin-auth";
+import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
 
 type Context = {
   params: Promise<{
@@ -17,11 +13,9 @@ export async function PUT(
   request: Request,
   { params }: Context
 ) {
-    const cookieStore = await cookies();
+    const admin = await getCurrentAdmin();
 
-    const token = cookieStore.get(COOKIE_NAME)?.value;
-
-    if (!isValidAdminToken(token)) {
+    if (!admin) {
     return Response.json(
         { error: "Unauthorized." },
         { status: 401 }
@@ -90,11 +84,9 @@ export async function DELETE(
   _request: Request,
   { params }: Context
 ) {
-    const cookieStore = await cookies();
+    const admin = await getCurrentAdmin();
 
-    const token = cookieStore.get(COOKIE_NAME)?.value;
-
-    if (!isValidAdminToken(token)) {
+    if (!admin) {
     return Response.json(
         { error: "Unauthorized." },
         { status: 401 }

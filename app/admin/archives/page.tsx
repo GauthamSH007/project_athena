@@ -1,8 +1,16 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
 import { prisma } from "@/lib/prisma";
 import ArchiveManager from "@/components/archiveManager";
 
 export default async function ArchiveManagerPage() {
+  const admin = await getCurrentAdmin();
+
+  if (!admin) {
+    redirect("/admin/login");
+  }
+
   const archives = await prisma.archiveItem.findMany({
     orderBy: {
       name: "asc",

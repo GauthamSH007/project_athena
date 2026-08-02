@@ -2,7 +2,7 @@ from PIL import Image
 from PIL.PngImagePlugin import PngInfo
 
 INPUT = "public/images/stegano.png"
-OUTPUT = "public/images/stegano.png"
+OUTPUT = "public/images/round_7.png"
 
 HIDDEN_MESSAGE = "ONEPIECEISREALLL!!!"
 

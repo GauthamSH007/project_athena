@@ -56,7 +56,8 @@ export const ModelName = {
   Team: 'Team',
   TeamProgress: 'TeamProgress',
   Session: 'Session',
-  EventState: 'EventState'
+  EventState: 'EventState',
+  AdminSession: 'AdminSession'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -143,6 +144,17 @@ export const EventStateScalarFieldEnum = {
 } as const
 
 export type EventStateScalarFieldEnum = (typeof EventStateScalarFieldEnum)[keyof typeof EventStateScalarFieldEnum]
+
+
+export const AdminSessionScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  lastSeen: 'lastSeen'
+} as const
+
+export type AdminSessionScalarFieldEnum = (typeof AdminSessionScalarFieldEnum)[keyof typeof AdminSessionScalarFieldEnum]
 
 
 export const SortOrder = {

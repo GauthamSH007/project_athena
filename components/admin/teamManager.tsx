@@ -54,7 +54,11 @@ export default function TeamManager() {
   }
 
   useEffect(() => {
-    loadTeams();
+    const timer = window.setTimeout(() => {
+      void loadTeams();
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   return (

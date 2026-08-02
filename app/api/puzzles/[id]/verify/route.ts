@@ -1,5 +1,6 @@
 import { getCurrentTeam } from "@/lib/auth/getCurrentTeam";
 import { CONFIG } from "@/lib/config";
+import { broadcastLeaderboard } from "@/lib/leaderboard";
 import { prisma } from "@/lib/prisma";
 
 type Context = {
@@ -97,10 +98,7 @@ export async function POST(
       progress.currentPuzzle;
   let newlyUnlocked = false;
 
-  if (
-      puzzleId ===progress.highestUnlocked &&
-      puzzleId < CONFIG.TOTAL_PUZZLES
-  ) {
+  if (puzzleId === progress.highestUnlocked && puzzleId < CONFIG.TOTAL_PUZZLES) {
 
       highestUnlocked++;
 
@@ -120,7 +118,25 @@ export async function POST(
 
       });
 
-  } 
+      await broadcastLeaderboard();
+
+  } else if (
+      puzzleId === CONFIG.TOTAL_PUZZLES &&
+      puzzleId === progress.highestUnlocked &&
+      !progress.finished
+  ) {
+      await prisma.teamProgress.update({
+        where: { teamId: team.id },
+        data: {
+          finished: true,
+          finishTime: new Date(),
+        },
+      });
+
+      newlyUnlocked = true;
+      await broadcastLeaderboard();
+
+  }
 
   return Response.json({
       correct: true,

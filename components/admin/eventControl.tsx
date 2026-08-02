@@ -39,7 +39,11 @@ export default function EventControl() {
   }
 
   useEffect(() => {
-    loadState();
+    const timer = window.setTimeout(() => {
+      void loadState();
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (!state) return null;

@@ -1,20 +1,29 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { COOKIE_NAME } from "@/lib/admin-auth";
 
-export async function POST() {
-  const response = NextResponse.redirect(
-    new URL("/admin/login", process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000")
+import { AdminAuthService } from "@/lib/auth/adminAuth.service";
+import { ADMIN_CONFIG } from "@/lib/config";
+
+export async function POST(request: Request) {
+
+  const cookieStore =
+    await cookies();
+
+  const token =
+    cookieStore.get(
+      ADMIN_CONFIG.ADMIN_SESSION_COOKIE
+    )?.value;
+
+  if (token) {
+    await AdminAuthService.logout(token);
+  }
+
+  cookieStore.delete(
+    ADMIN_CONFIG.ADMIN_SESSION_COOKIE
   );
 
-  response.cookies.set({
-    name: COOKIE_NAME,
-    value: "",
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    expires: new Date(0),
-    path: "/",
-  });
+  return NextResponse.redirect(
+    new URL("/admin/login", request.url)
+  );
 
-  return response;
 }

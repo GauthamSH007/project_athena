@@ -1,22 +1,18 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { cookies } from "next/headers";
+
 import AdminBackGuard from "@/components/adminBackGuard";
 import Leaderboard from "@/components/admin/leaderboard";
 import TeamManager from "@/components/admin/teamManager";
 import EventControl from "@/components/admin/eventControl";
 
-import {
-  COOKIE_NAME,
-  isValidAdminToken,
-} from "@/lib/admin-auth";
+import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
 
 export default async function AdminPage() {
-  const cookieStore = await cookies();
 
-  const token = cookieStore.get(COOKIE_NAME)?.value;
+  const admin = await getCurrentAdmin();
 
-  if (!isValidAdminToken(token)) {
+  if (!admin) {
     redirect("/admin/login");
   }
 
@@ -28,7 +24,8 @@ export default async function AdminPage() {
         padding: "20px",
       }}
     >
-        <AdminBackGuard />
+      <AdminBackGuard />
+
       <div
         style={{
           display: "flex",
@@ -67,6 +64,7 @@ export default async function AdminPage() {
           gap: "20px",
         }}
       >
+
         <Link
           href="/admin/puzzles"
           style={{
@@ -87,33 +85,38 @@ export default async function AdminPage() {
             color: "inherit",
           }}
         >
-          <Leaderboard />
-
           <AdminCard
             title="Archive Manager"
-            description="Manage user references"
+            description="Manage archive files."
           />
         </Link>
 
-        <AdminCard
-          title="Player Accounts"
-          description="Manage user accounts."
-        />
+        <Link
+          href="/admin/players"
+          style={{
+            textDecoration: "none",
+            color: "inherit",
+          }}
+        >
+          <AdminCard
+            title="Player Accounts"
+            description="Add and remove team accounts."
+          />
+        </Link>
 
         <TeamManager />
 
-        <AdminCard
-          title="Event Control"
-          description="Reset progress or manage event state."
-        />
+        <Leaderboard />
+
         <EventControl />
-        
+
         <AdminCard
           title="System Status"
           description="Monitor the event."
         />
 
       </div>
+
     </main>
   );
 }
@@ -125,7 +128,9 @@ function AdminCard({
   title: string;
   description: string;
 }) {
+
   return (
+
     <div
       style={{
         border: "1px solid #ccc",
@@ -133,11 +138,19 @@ function AdminCard({
         padding: "20px",
       }}
     >
+
       <h2>{title}</h2>
 
-      <p style={{ marginTop: "8px" }}>
+      <p
+        style={{
+          marginTop: "8px",
+        }}
+      >
         {description}
       </p>
+
     </div>
+
   );
+
 }

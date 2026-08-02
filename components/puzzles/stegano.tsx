@@ -22,7 +22,7 @@ export default function Stegano() {
 
         <p className="leading-8">
           Memory_07 opens to a single, faded black-and-white
-          photograph of the library's main reading hall from
+          photograph of the library&apos;s main reading hall from
           decades ago.
         </p>
 
@@ -41,7 +41,7 @@ export default function Stegano() {
         <p className="mt-5 border-l-2 border-slate-500 pl-5 italic text-blue-950">
           Static crackles as the ghost whispers:
           <br />
-          "Memories fade... Photographs don't."
+          &quot;Memories fade... Photographs don&apos;t.&quot;
         </p>
 
         <p className="mt-5 leading-8">
@@ -63,8 +63,8 @@ export default function Stegano() {
         <p className="mt-5 border-l-2 border-slate-500 pl-5 italic text-blue-950">
           The ghost breaks its silence one last time:
           <br />
-          "Some memories aren't stored in what you can see...
-          They're hidden in what everyone forgets to look at."
+          &quot;Some memories aren&apos;t stored in what you can see...
+          They&apos;re hidden in what everyone forgets to look at.&quot;
         </p>
 
       </div>
@@ -100,7 +100,7 @@ export default function Stegano() {
         </h2>
 
         <p className="mt-4 text-blue-950">
-          The secret isn't only in what you can see.
+          The secret isn&apos;t only in what you can see.
         </p>
 
         <p className="mt-2 text-blue-950">

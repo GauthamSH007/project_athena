@@ -36,7 +36,7 @@ export default function MemoryRestore({onComplete}:Props){
 
         return ()=>clearInterval(timer);
 
-    },[]);
+    },[onComplete]);
 
     return(
 

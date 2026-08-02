@@ -1,3 +1,5 @@
+import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
+import { getCurrentTeam } from "@/lib/auth/getCurrentTeam";
 import { prisma } from "@/lib/prisma";
 
 type Context = {
@@ -10,6 +12,12 @@ export async function GET(
   _request: Request,
   { params }: Context
 ) {
+  const team = await getCurrentTeam();
+
+  if (!team) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   const { id } = await params;
   const puzzleId = Number(id);
 
@@ -22,6 +30,11 @@ export async function GET(
 
   const puzzle = await prisma.puzzle.findUnique({
     where: { id: puzzleId },
+    select: {
+      id: true,
+      title: true,
+      description: true,
+    },
   });
 
   if (!puzzle) {
@@ -38,6 +51,12 @@ export async function PUT(
   request: Request,
   { params }: Context
 ) {
+  const admin = await getCurrentAdmin();
+
+  if (!admin) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   const { id } = await params;
   const puzzleId = Number(id);
 

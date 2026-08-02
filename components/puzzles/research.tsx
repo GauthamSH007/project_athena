@@ -26,7 +26,7 @@ export default function Research() {
 
         <p className="leading-8">
           The paper discusses relativity, gravity, quantum
-          mechanics and Einstein's thought experiments.
+          mechanics and Einstein&apos;s thought experiments.
         </p>
 
         <p className="mt-5 leading-8">
@@ -41,13 +41,13 @@ export default function Research() {
         </p>
 
         <p className="mt-5 border-l-2 border-slate-600 pl-5 font-mono italic text-slate-400">
-          "This paper was altered after it was archived."
+          &quot;This paper was altered after it was archived.&quot;
         </p>
 
         <p className="mt-5 border-l-2 border-slate-600 pl-5 font-mono italic text-slate-400">
-          "The message is not written in the paper."
+          &quot;The message is not written in the paper.&quot;
           <br />
-          "It is hiding inside it."
+          &quot;It is hiding inside it.&quot;
         </p>
 
         <p className="mt-5 leading-8">
@@ -57,7 +57,7 @@ export default function Research() {
         </p>
 
         <p className="mt-5 border-l-2 border-red-700 pl-5 font-mono italic text-red-400">
-          "Someone expected the reader to recognize the cipher."
+          &quot;Someone expected the reader to recognize the cipher.&quot;
         </p>
 
       </div>

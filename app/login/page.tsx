@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useGame } from "@/lib/gamecontext";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { refreshProgress } = useGame();
 
   const [username, setTeamName] = useState("");
   const [password, setPassword] = useState("");
@@ -31,6 +33,7 @@ export default function LoginPage() {
       return;
     }
 
+    await refreshProgress();
     router.push("/dashboard");
   }
 
@@ -111,7 +114,7 @@ export default function LoginPage() {
           </form>
 
           <p className="mt-8 text-center text-xs italic text-white/60">
-            "The archive remembers everything."
+            &quot;The archive remembers everything.&quot;
           </p>
         </div>
       </div>

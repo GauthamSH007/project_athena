@@ -71,3 +71,8 @@ export type Session = Prisma.SessionModel
  * 
  */
 export type EventState = Prisma.EventStateModel
+/**
+ * Model AdminSession
+ * 
+ */
+export type AdminSession = Prisma.AdminSessionModel

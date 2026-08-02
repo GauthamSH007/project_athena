@@ -1,7 +1,17 @@
 import { prisma } from "@/lib/prisma";
+import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
+import { broadcastLeaderboard } from "@/lib/leaderboard";
 
 export async function POST(request: Request) {
 
+  const admin = await getCurrentAdmin();
+  
+  if (!admin) {
+    return Response.json(
+      { error: "Unauthorized" },
+      { status: 401 }
+    );
+  }
   const { teamId } = await request.json();
 
   if (!teamId) {
@@ -28,6 +38,8 @@ export async function POST(request: Request) {
       teamId,
     },
   });
+
+  await broadcastLeaderboard();
 
   return Response.json({
     success: true,
