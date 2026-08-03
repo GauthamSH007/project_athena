@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     sameSite: "lax",
 
     secure:
-      process.env.NODE_ENV === "production",
+       false,
 
     path: "/",
 

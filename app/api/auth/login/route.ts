@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     value: result.token,
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: false,
     path: "/",
     maxAge:
       CONFIG.SESSION_DURATION_HOURS *
