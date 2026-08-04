@@ -18,11 +18,11 @@ export default function Stegano() {
       </div>
 
       {/* STORY */}
-      <div className="rounded-2xl border border-slate-300 bg-slate-50 p-7 text-blue-950">
+      <div className="rounded-2xl border border-slate-300 bg-slate-950 p-7 text-slate-200">
 
         <p className="leading-8">
           Memory_07 opens to a single, faded black-and-white
-          photograph of the library&apos;s main reading hall from
+          photograph of the library's main reading hall from
           decades ago.
         </p>
 
@@ -38,10 +38,10 @@ export default function Stegano() {
           no shadow.
         </p>
 
-        <p className="mt-5 border-l-2 border-slate-500 pl-5 italic text-blue-950">
+        <p className="mt-5 border-l-2 border-slate-600 pl-5 font-mono italic text-slate-400">
           Static crackles as the ghost whispers:
           <br />
-          &quot;Memories fade... Photographs don&apos;t.&quot;
+          Memories fade... Photographs don't.
         </p>
 
         <p className="mt-5 leading-8">
@@ -60,11 +60,11 @@ export default function Stegano() {
           micro-imperfections across the visual matrix.
         </p>
 
-        <p className="mt-5 border-l-2 border-slate-500 pl-5 italic text-blue-950">
+        <p className="mt-5 border-l-2 border-slate-600 pl-5 font-mono italic text-slate-400">
           The ghost breaks its silence one last time:
           <br />
-          &quot;Some memories aren&apos;t stored in what you can see...
-          They&apos;re hidden in what everyone forgets to look at.&quot;
+          Some memories aren't stored in what you can see...
+          They're hidden in what everyone forgets to look at.
         </p>
 
       </div>
@@ -72,7 +72,7 @@ export default function Stegano() {
       {/* IMAGE */}
       <div className="overflow-hidden rounded-2xl border border-slate-300 bg-black p-4">
         <Image
-          src="/images/stegano.png"
+          src="/images/Mem07.jpg"
           alt="Recovered black and white library photograph"
           width={1400}
           height={900}
@@ -84,34 +84,83 @@ export default function Stegano() {
       {/* DOWNLOAD */}
       <div className="flex justify-center">
         <a
-          href="/images/stegano.png"
-          download="Memory_07.png"
+          href="/images/Mem07.jpg"
+          download="Memory_07.jpg"
           className="rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white transition hover:bg-slate-700"
         >
           Download Evidence
         </a>
       </div>
 
-      {/* HINT */}
-      <div className="rounded-2xl border border-amber-300 bg-amber-50 p-6">
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* HINT */}
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-6">
 
-        <h2 className="text-xl font-semibold text-blue-950">
-          Hint
-        </h2>
+          <h2 className="text-xl font-semibold text-blue-950">
+            Hint
+          </h2>
 
-        <p className="mt-4 text-blue-950">
-          The secret isn&apos;t only in what you can see.
-        </p>
+          <p className="mt-4 text-blue-950">
+            The secret isn't only in what you can see.
+          </p>
 
-        <p className="mt-2 text-blue-950">
-          Sometimes there is more hidden with the picture than
-          inside it.
-        </p>
+          <p className="mt-2 text-blue-950">
+            Sometimes there is more hidden with the picture than
+            inside it.
+          </p>
 
+        </div>
+
+        {/* METADATA DECODER */}
+        <div className="rounded-2xl border border-amber-400 bg-slate-950 p-6 text-slate-200">
+
+          <p className="text-xs tracking-[0.35em] text-amber-400">
+            A LOST GADGET
+          </p>
+
+          <div className="mt-6 space-y-3 font-mono">
+
+            <div className="flex justify-between border-b border-slate-700 pb-2">
+              <span className="text-slate-400">Name</span>
+              <span className="text-white">?????</span>
+            </div>
+
+            <div className="flex justify-between border-b border-slate-700 pb-2">
+              <span className="text-slate-400">Type</span>
+              <span className="text-emerald-400">Digital Forensics Device</span>
+            </div>
+
+            <div className="flex justify-between border-b border-slate-700 pb-2">
+              <span className="text-slate-400">Rarity</span>
+              <span className="text-red-400">S-Class</span>
+            </div>
+
+            <div className="flex justify-between border-b border-slate-700 pb-2">
+              <span className="text-slate-400">Status</span>
+              <span className="text-yellow-300">Recovered</span>
+            </div>
+
+            <div className="flex justify-between">
+              <span className="text-slate-400">Compatibility</span>
+              <span className="text-cyan-400">Digital Evidence</span>
+            </div>
+
+          </div>
+
+          <a
+            href="/tools/metadata"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 block rounded-xl bg-amber-500 py-3 text-center font-bold text-slate-950 transition hover:bg-amber-400"
+          >
+            Equip Artifact
+          </a>
+
+        </div>
       </div>
 
       {/* HELP YOURSELF */}
-      <div className="rounded-2xl border border-slate-300 p-6">
+      {/*<div className="rounded-2xl border border-slate-300 p-6">
 
         <h2 className="text-xl font-semibold">
           Help Yourself
@@ -138,18 +187,17 @@ export default function Stegano() {
             </span>
           ))}
         </div>
-
-      </div>
+*/}
 
       {/* OBJECTIVE */}
       <div className="rounded-2xl border border-slate-300 p-6">
 
-        <h2 className="text-xl font-semibold">
+        <h2 className="text-xl font-semibold text-blue-950">
           Objective
         </h2>
 
         <p className="mt-3 text-sm text-blue-950">
-          Enter the recovered message in the verification box to the Finale.
+          Run the normalized recovery key by the system to the Finale.
         </p>
 
       </div>

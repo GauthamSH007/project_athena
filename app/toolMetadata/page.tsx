@@ -89,18 +89,22 @@ export default function MetadataDecoder() {
             exif?.Artist,
 
             comment:
-            exif?.UserComment,
+              exif?.ImageDescription ?? "Not Available",
 
             gps:
-            exif?.latitude && exif?.longitude
-                ? `${exif.latitude}, ${exif.longitude}`
-                : undefined,
+              exif?.latitude && exif?.longitude
+                  ? `${exif.latitude.toFixed(4)}, ${exif.longitude.toFixed(4)}`
+                  : "Not Available",
 
             width:
-            exif?.ExifImageWidth,
+              exif?.ImageWidth ??
+              exif?.width ??
+              "Not Available",
 
             height:
-            exif?.ExifImageHeight,
+                exif?.ImageHeight ??
+                exif?.height ??
+                "Not Available",
 
         });
 
@@ -332,7 +336,7 @@ export default function MetadataDecoder() {
 
             {/* RAW METADATA */}
 
-            <div className="mt-10 rounded-2xl border border-slate-700 bg-slate-900 p-8">
+            {/*<div className="mt-10 rounded-2xl border border-slate-700 bg-slate-900 p-8">
 
               <div className="mb-6">
 
@@ -391,6 +395,41 @@ export default function MetadataDecoder() {
                     return part;
                   })}
               </pre>
+
+            </div>*/}
+
+            <div className="mt-10 rounded-2xl border border-emerald-500/40 bg-slate-900 p-8">
+
+              <center><p className="text-sm uppercase tracking-[0.35em] text-emerald-400">
+                ARCHIVE RESTORATION PROTOCOL
+              </p></center>
+
+              <center><p className="mt-6 leading-8 text-slate-300">
+                Recovered fragments have been distributed across multiple
+                metadata identities.
+              </p></center>
+
+              <center><p className="mt-5 leading-8 text-slate-300">
+                The original transmission can only be reconstructed by
+                arranging every recovered fragment according to the
+                <br></br>
+                <span className="font-semibold text-emerald-400">
+                  {" "}alphabetical order of its metadata field.
+                </span></p></center>
+              
+
+              <div className="mt-6 rounded-xl border border-red-500/40 bg-red-950/20 p-5">
+
+                <p className="font-mono text-red-300">
+                  WARNING // ARCHIVE INTEGRITY CHECK
+                </p>
+
+                <p className="mt-3 leading-7 text-slate-300">
+                  Incomplete reconstruction will produce corrupted
+                  intelligence.
+                </p>
+
+              </div>
 
             </div>
           </>

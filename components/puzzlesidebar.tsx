@@ -3,6 +3,7 @@
 import { useGame } from "@/lib/gamecontext";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function PuzzleSidebar() {
   const {
@@ -10,6 +11,16 @@ export default function PuzzleSidebar() {
     highestUnlocked,
     goToPuzzle,
   } = useGame();
+  const router = useRouter();
+
+  async function openPuzzle(puzzle: number) {
+    if (puzzle > highestUnlocked) {
+      return;
+    }
+
+    await goToPuzzle(puzzle);
+    router.push("/game");
+  }
 
   return (
     <div className="flex h-screen flex-col">
@@ -49,7 +60,7 @@ export default function PuzzleSidebar() {
               <button
                 key={puzzle}
                 disabled={!unlocked}
-                onClick={() => goToPuzzle(puzzle)}
+                onClick={() => openPuzzle(puzzle)}
                 className={`w-full rounded-xl px-4 py-3 text-left transition-all ${
                   current
                     ? "bg-slate-900 text-white"

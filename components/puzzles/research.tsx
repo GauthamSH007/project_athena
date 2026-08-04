@@ -1,4 +1,99 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
+
+function ExtractionInput() {
+  const LENGTH = 19;
+
+  const [value, setValue] = useState("");
+  const [cursorVisible, setCursorVisible] = useState(true);
+
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCursorVisible((v) => !v);
+    }, 500);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  function handleChange(
+    e: React.ChangeEvent<HTMLInputElement>
+  ) {
+    const text = e.target.value
+      .toUpperCase()
+      .replace(/[^A-Z]/g, "")
+      .slice(0, LENGTH);
+
+    setValue(text);
+  }
+
+  return (
+    <div
+      className="
+        mt-5
+        rounded-xl
+        bg-slate-950
+        p-6
+        cursor-text
+        select-none
+      "
+      onClick={() => inputRef.current?.focus()}
+    >
+      <input
+        ref={inputRef}
+        value={value}
+        onChange={handleChange}
+        spellCheck={false}
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="characters"
+        className="absolute left-[-9999px]"
+      />
+
+      <div className="flex justify-center gap-2 flex-wrap">
+
+        {Array.from({ length: LENGTH }).map((_, i) => {
+
+          const isCursor =
+            i === value.length &&
+            value.length < LENGTH;
+
+          return (
+
+            <div
+              key={i}
+              className="
+                flex
+                h-12
+                w-10
+                items-center
+                justify-center
+                border-b-2
+                border-green-500
+                font-mono
+                text-2xl
+                font-bold
+                text-green-400
+              "
+            >
+              {value[i]
+                ? value[i]
+                : isCursor
+                  ? (cursorVisible ? "█" : "")
+                  : ""}
+
+                          </div>
+
+                        );
+
+                      })}
+
+      </div>
+
+    </div>
+  );
+}
 
 export default function Research() {
   return (
@@ -6,11 +101,11 @@ export default function Research() {
 
       {/* HEADER */}
       <div>
-        <p className="text-sm tracking-[0.3em] text-slate-400">
+        <p className="text-sm tracking-[0.3em] text-slate-950">
           MEMORY FRAGMENT 03
         </p>
 
-        <h1 className="mt-2 text-4xl font-bold">
+        <h1 className="mt-2 text-4xl font-bold text-slate-950">
           The Forgotten Research
         </h1>
 
@@ -25,39 +120,36 @@ export default function Research() {
       <div className="rounded-2xl border border-slate-300 bg-slate-950 p-7 text-slate-200">
 
         <p className="leading-8">
-          The paper discusses relativity, gravity, quantum
-          mechanics and Einstein&apos;s thought experiments.
+          The paper discusses Wireless Sensor Networks, malicious node detection, APSO optimization, and secure routing under 
+          high traffic conditions. At first glance, it appears to be an ordinary research article.
         </p>
 
         <p className="mt-5 leading-8">
-          Yet something feels wrong.
+          But something doesn't belong
         </p>
 
         <p className="mt-5 leading-8">
-          Certain letters throughout the document have been
-          deliberately emphasized. They appear insignificant
-          individually, but together they form something far more
-          deliberate.
+          Certain letters throughout the document have been deliberately emphasized. 
+          Individually they seem accidental, but together they reveal a hidden transmission.
         </p>
 
         <p className="mt-5 border-l-2 border-slate-600 pl-5 font-mono italic text-slate-400">
-          &quot;This paper was altered after it was archived.&quot;
+          "The archive was modified after publication."
         </p>
 
         <p className="mt-5 border-l-2 border-slate-600 pl-5 font-mono italic text-slate-400">
-          &quot;The message is not written in the paper.&quot;
+          "The message is not written in the research."
           <br />
-          &quot;It is hiding inside it.&quot;
+          "It is scattered through it."
         </p>
 
         <p className="mt-5 leading-8">
-          Extract the emphasized letters in the order in which
-          they appear. Then search the Archives for the cipher
-          that can make sense of what you have recovered.
+          Extract the emphasized letters in the exact order they appear.
+          The recovered text is not the final answer.
         </p>
 
         <p className="mt-5 border-l-2 border-red-700 pl-5 font-mono italic text-red-400">
-          &quot;Someone expected the reader to recognize the cipher.&quot;
+          Search the Archives for the decryption methods that can interpret what you've recovered.
         </p>
 
       </div>
@@ -67,11 +159,11 @@ export default function Research() {
 
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs tracking-[0.3em] text-slate-400">
+            <p className="text-xs tracking-[0.3em] text-slate-950">
               RECOVERED DOCUMENT
             </p>
 
-            <h2 className="mt-2 text-xl font-semibold">
+            <h2 className="mt-2 text-xl font-semibold text-slate-950">
               The Forgotten Research
             </h2>
           </div>
@@ -101,19 +193,16 @@ export default function Research() {
 
         <p className="mt-3 text-slate-600">
           Assemble the emphasized letters in reading order.
-          Do not enter the encrypted string directly into the
-          verification field. First determine which cipher was
-          used.
+          Determine which cipher was used.
+          Enter the decrypted string into the verification field.
         </p>
 
-        <div className="mt-5 rounded-xl bg-slate-950 p-5 text-center font-mono text-2xl font-bold tracking-[0.25em] text-green-400">
-          _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-        </div>
+        <ExtractionInput />
 
       </div>
 
       {/* HELP YOURSELF */}
-      <div className="rounded-2xl border border-slate-300 p-6">
+      {/*<div className="rounded-2xl border border-slate-300 p-6">
 
         <h2 className="text-xl font-semibold">
           Help Yourself
@@ -140,7 +229,7 @@ export default function Research() {
           ))}
         </div>
 
-      </div>
+      </div>*/}
 
     </section>
   );

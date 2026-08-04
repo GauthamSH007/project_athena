@@ -1,94 +1,77 @@
 export default function CCode() {
   const sourceCode = `#include <stdio.h>
 
-int main()
+    #include <stdio.h>
+    int main()
 {
     /* SECTION 1: Character Array Index Lookup */
-
-    char ch[] = {'R', 'M', 'D', 'S', 'E', 'A'};
-    int pos[] = {2, 0, 4, 5, 1, 3};
+    
+    char ch[] = {'O', 'M', 'E', 'R', 'Y', 'M'};
+    int pos[] = {1, 2, 5, 0, 3, 4};
 
     for(int i = 0; i < 6; i++)
     {
         printf("%c", ch[pos[i]]);
     }
-
-    printf("\\n");
+    printf("\n");
 
 
     /* SECTION 2: ASCII Math Shifting */
+    
+    printf("%c", 'V' - 1);  
+    printf("%c", 'M' + 1);  
+    printf("%c", 'K' + 1);  
+    printf("%c", 'P' - 1); 
+    printf("%c", 'B' + 1);  
+    printf("%c", 'L' - 1);  
+    printf("%c", 'D' + 1);  
+    printf("%c", 'E' - 1); 
+    printf("\n");
 
-    printf("%c", 'H' + 1);
-    printf("%c", 'P' - 2);
-    printf("%c", 'Q' + 2);
-    printf("%c", 'O' + 1);
-    printf("%c", 'J' - 1);
-    printf("%c", 'T' - 2);
-    printf("%c", 'C' + 2);
+    
+    /* SECTION 3: Decimal ASCII Equations 
+    HINT FOR PARTICIPANTS:
+       1. Solve the arithmetic equations to get the decimal value for each character.
+       2. Look up each decimal value in the Decimal column of your ASCII table. */
 
-    printf("\\n");
-
-
-    /* SECTION 3: Decimal ASCII Equations
-    -------------------------------------------------------------------------
-       HINT FOR PARTICIPANTS:
-       1. Take each decimal output number.
-       2. Look up the decimal number from the archives to reveal the word!
-       -------------------------------------------------------------------------*/
-
-    int a1 = (30 * 2) + 6;
-    int a2 = (40 * 2) + 5;
-    int a3 = (20 * 4) + 4;
+    int a1 = (10 * 6) + (12 / 2);         
+    int a2 = (100 - 15) + 4;              
+    int a3 = (90 - 15) + (20 / 4);        
+    int a4 = (13 * 5);                    
+    int a5 = (100 - 20) + 3;              
+    int a6 = (7 * 12) - (2 / 2);          
 
     printf("%d ", a1);
     printf("%d ", a2);
-    printf("%d\\n", a3);
+    printf("%d ", a3);
+    printf("%d ", a4);
+    printf("%d ", a5);
+    printf("%d\n", a6);
 
-
+    
     /* SECTION 4: 9x9 Matrix Navigation */
-
+    
     char grid[9][9] = {
-        {'X','Q','Z','W','V','K','P','N','B'},
-        {'H','M','F','L','O','Y','U','C','R'},
-        {'J','W','D','A','E','G','T','S','O'},
-        {'K','Z','P','I','V','B','M','X','Q'},
-        {'R','F','N','C','G','L','H','Y','A'},
-        {'U','T','O','J','W','S','E','D','K'},
-        {'V','P','X','M','Q','Z','A','B','N'},
-        {'L','H','Y','R','F','O','I','U','C'},
-        {'E','S','T','K','J','W','D','G','T'}
+        {'X', 'Q', 'Z', 'W', 'V', 'K', 'P', 'N', 'B'},
+        {'H', 'M', 'F', 'L', 'O', 'Y', 'U', 'C', 'R'},
+        {'J', 'W', 'D', 'A', 'E', 'G', 'T', 'S', 'O'},
+        {'K', 'Z', 'P', 'I', 'V', 'B', 'M', 'X', 'Q'},
+        {'R', 'F', 'N', 'C', 'G', 'L', 'H', 'Y', 'A'},
+        {'U', 'T', 'O', 'J', 'W', 'S', 'E', 'D', 'K'},
+        {'V', 'P', 'X', 'M', 'Q', 'Z', 'A', 'B', 'N'},
+        {'L', 'H', 'Y', 'R', 'F', 'O', 'I', 'U', 'C'},
+        {'E', 'S', 'T', 'K', 'J', 'W', 'D', 'G', 'T'}
     };
 
-    printf("%c", grid[2][3]);
-    printf("%c", grid[1][7]);
-    printf("%c", grid[2][6]);
-    printf("%c", grid[3][3]);
-    printf("%c", grid[1][4]);
-    printf("%c", grid[4][2]);
-    printf("%c", grid[2][7]);
-
-    printf("\\n");
-
-
-    /* SECTION 5: Simulated Binary Math
-      -------------------------------------------------------------------------
-       HINT FOR PARTICIPANTS:
-       1. Look at the output binary strings directly.
-       2. Find each binary code from the archives to decode the word!
-       ------------------------------------------------------------------------- */
-
-    int b1 = (1000 * 1000) + (5*2);
-    int b2 = (1010 * 1000) + (100*1) + 1;
-    int b3 = (1001 * 1000) + (5-4);
-    int b4 = (1001 * 1000) + (50*2);
-    int b5 = (1000 * 1000) + (20 * 5);
-
-    printf("%d ", b1);
-    printf("%d ", b2);
-    printf("%d ", b3);
-    printf("%d ", b4);
-    printf("%d\\n", b5);
-
+    printf("%c", grid[2][7]); 
+    printf("%c", grid[2][4]); 
+    printf("%c", grid[4][2]); 
+    printf("%c", grid[2][6]); 
+    printf("%c", grid[3][3]); 
+    printf("%c", grid[4][2]); 
+    printf("%c", grid[2][4]); 
+    printf("%c", grid[1][3]); 
+    printf("\n");
     return 0;
 }`;
 
@@ -128,7 +111,7 @@ int main()
 
       <div className="grid gap-5 md:grid-cols-2">
         <div className="rounded-2xl border p-5">
-          <h2 className="font-semibold">
+          <h2 className="font-semibold text-blue-950">
             Section 1 — Array Lookup
           </h2>
 
@@ -139,29 +122,28 @@ int main()
         </div>
 
         <div className="rounded-2xl border p-5 ">
-          <h2 className="font-semibold">
-            Section 2 — ASCII Math
+          <h2 className="font-semibold text-blue-950">
+            Section 2 — ASCII Math Shifting
           </h2>
 
           <p className="mt-2 text-sm text-blue-950">
             Evaluate the character arithmetic and recover the
-            shifted letters.
+            shifted letters. (e.g., 'H' + 1)
           </p>
         </div>
 
-        <div className="rounded-2xl border p-5">
-          <h2 className="font-semibold">
-            Section 3 — Decimal ASCII
+        <div className="rounded-2xl border p-5 ">
+          <h2 className="font-semibold text-blue-950">
+            Section 3 — Decimal Equations
           </h2>
 
           <p className="mt-2 text-sm text-blue-950">
-            Calculate the decimal values and use the supplied
-            ASCII reference.
+            Solve the math equations to calculate the decimal values (e.g., 66).
           </p>
         </div>
 
         <div className="rounded-2xl border p-5">
-          <h2 className="font-semibold">
+          <h2 className="font-semibold text-blue-950">
             Section 4 — Matrix Navigation
           </h2>
 
@@ -171,7 +153,7 @@ int main()
         </div>
 
         <div className="rounded-2xl border p-5 md:col-span-2">
-          <h2 className="font-semibold">
+          <h2 className="font-semibold text-blue-950">
             Section 5 — Binary-Style Output
           </h2>
 

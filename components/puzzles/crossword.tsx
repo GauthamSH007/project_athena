@@ -106,13 +106,13 @@ const activeCells: Cell[] = [
 ];
 
 const clues = [
-  [1, "A device or junction in a computer."],
+  [1, "A device or junction in a computer. A basic connection point, intersection in network or structure."],
   [2, "Force that causes an object to rotate about an axis."],
-  [3, "The set of rules that defines how code is written."],
+  [3, "The set of rules that defines how source code is written."],
   [4, "A unit of digital data equal to eight bits."],
-  [5, "Used in machines to change speed or direction."],
+  [5, "Used in machines to change speed or direction. A toothed wheel in a machine."],
   [6, "More than just a movie — it's rows and columns."],
-  [7, "Outlet designed to increase the velocity of a fluid."],
+  [7, "Outlet designed to increase the velocity of a fluid. A narrow tube or spout attached to the end of a pipe or hose to control the speed, direction, and shape of a flowing liquid or gas."],
   [8, "It blows so your appliances don't."],
   [9, "Material formed by mixing a metal with another element."],
   [10, 'The "eyes and ears" of an electronic system.'],
@@ -167,9 +167,10 @@ export default function Crossword() {
         </h1>
 
         <p className="mt-4 max-w-3xl text-blue-950">
+          The grid before you may look like ordinary code, but its structure holds the key to an unprecedented power source. 
+          It may seem indecipherable to lesser minds, but it has found its match in an intelligence like yours
           Complete the crossword using the clues recovered
-          from the damaged archive. The highlighted cells reveal
-          the key required to restore the next memory.
+          from the damaged archive.
         </p>
       </div>
 

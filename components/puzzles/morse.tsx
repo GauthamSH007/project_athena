@@ -2,15 +2,7 @@
 
 export default function Morse() {
   const morseMessage =
-    "- .... . -.-- / .-.. --- -.-. -.- . -.. / -- . / .. -. / " +
-    "- .... . / -... .- ... . -- . -. - / " +
-    "- .... . / ..-. .. .-. . .-- .- .-.. .-.. / " +
-    ".-- .. .-.. .-.. / -. --- - / .... --- .-.. -.. / " +
-    "-- . / - .... . / - .-. ..- - .... / " +
-    ".. ... / .... .. -.. -.. . -. / .. -. / " +
-    ".--. .- .--. . .-. / ... . - / " +
-    "-- -.-- / .-. . ... - .-.. . ... ... / " +
-    "... --- ..- .-.. / ..-. .-. . .";
+    "... . . -.-// - .... . // .- .-. -.-. .... .. ...- . "
 
   return (
     <section className="space-y-8">
@@ -27,13 +19,13 @@ export default function Morse() {
         <p className="mt-4 max-w-3xl text-blue-950">
           A corrupted transmission has been recovered from the
           archive. The message is encoded entirely in Morse.
-          Listen carefully, decode the transmission, and recover
+          Decode the transmission, and recover
           the message left by the Phantom Archivist.
         </p>
       </div>
 
       {/* AUDIO */}
-      <div className="rounded-2xl border border-slate-300 p-6">
+      {/*<div className="rounded-2xl border border-slate-300 p-6">
         <h2 className="text-xl font-semibold text-blue-950">
           Recovered Transmission
         </h2>
@@ -55,11 +47,11 @@ export default function Morse() {
 
           Your browser does not support audio playback.
         </audio>
-      </div>
+      </div>*/}
 
       {/* MORSE TEXT */}
       <div className="rounded-2xl border border-slate-300 bg-slate-950 p-6">
-        <p className="text-sm font-semibold tracking-wider text-blue-950">
+        <p className="text-sm font-semibold tracking-wider text-blue-50">
           TRANSMISSION DATA
         </p>
 
@@ -76,7 +68,7 @@ export default function Morse() {
 
         <p className="mt-3 text-blue-950">
           Decode the transmission completely. Enter the decoded
-          message into the verification box below.
+          message into the verification box below without spaces or punctuation.
         </p>
 
         <p className="mt-4 text-sm text-blue-950">

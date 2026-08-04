@@ -78,7 +78,7 @@ export default function AnswerBox({ puzzle }: Props) {
         <div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
 
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-slate-400">
-                Memory Verification
+                SYSTEM
             </p>
 
             <h2 className="mt-2 text-3xl font-black text-slate-900">

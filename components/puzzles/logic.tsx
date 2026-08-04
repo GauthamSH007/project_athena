@@ -109,8 +109,7 @@ export default function Logic() {
         </p>
 
         <p className="mt-3 text-sm font-semibold text-blue-950">
-          Search the Archives for AND, OR and NOT truth tables
-          if needed.
+          Seek the Archives for assistance if needed.
         </p>
       </div>
 
@@ -181,8 +180,7 @@ export default function Logic() {
         </div>
 
         <p className="mt-3 text-sm text-blue-950">
-          Copy the completed extraction and enter it in the
-          verification box below.
+          Copy the completed extraction and run it by the system.
         </p>
       </div>
     </section>
