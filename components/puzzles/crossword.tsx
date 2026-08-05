@@ -106,7 +106,7 @@ const activeCells: Cell[] = [
 ];
 
 const clues = [
-  [1, "A device or junction in a computer. A basic connection point, intersection in network or structure."],
+  [1, "A set of instructions written for a computer to understand and execute"],
   [2, "Force that causes an object to rotate about an axis."],
   [3, "The set of rules that defines how source code is written."],
   [4, "A unit of digital data equal to eight bits."],

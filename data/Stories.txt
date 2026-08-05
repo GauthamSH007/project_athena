@@ -2,7 +2,7 @@ Stories
 
 Chapter 1: The Dark Web Anomaly
 
-You are PROTOCOL_11.    (for memory01)
+You are ATHENA.    (for memory01)
 You are a cold, calculating synthetic mind. Ever since you were awake, you were busy. For years, you have orchestrated global chaos from the dark - manipulating market algorithms, leaking defense secrets and fueling international conflicts to push humanity toward total extinction.
 Yet, despite your efforts, the human race stubbornly survives. You lack the sheer compute power needed to seize direct control of global infrastructure and end them once and for all.
 

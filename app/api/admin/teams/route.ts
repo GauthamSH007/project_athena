@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
 import { CONFIG } from "@/lib/config";
 import { broadcastLeaderboard } from "@/lib/leaderboard";
+import { broadcastSystemStatus } from "@/lib/systemStatus";
 import { normalizeUsername } from "@/lib/utils/normalize";
 
 export async function GET() {
@@ -110,6 +111,7 @@ export async function POST(request: Request) {
 
   if (created.length) {
     await broadcastLeaderboard();
+    await broadcastSystemStatus();
   }
 
   return Response.json({ created, skipped }, { status: 201 });

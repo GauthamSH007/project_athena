@@ -2,6 +2,7 @@ import { getCurrentTeam } from "@/lib/auth/getCurrentTeam";
 import { CONFIG } from "@/lib/config";
 import { broadcastLeaderboard } from "@/lib/leaderboard";
 import { prisma } from "@/lib/prisma";
+import { broadcastSystemStatus } from "@/lib/systemStatus";
 
 type Context = {
   params: Promise<{
@@ -119,6 +120,7 @@ export async function POST(
       });
 
       await broadcastLeaderboard();
+      await broadcastSystemStatus();
 
   } else if (
       puzzleId === CONFIG.TOTAL_PUZZLES &&
@@ -135,6 +137,7 @@ export async function POST(
 
       newlyUnlocked = true;
       await broadcastLeaderboard();
+      await broadcastSystemStatus();
 
   }
 

@@ -1,6 +1,7 @@
 import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
 import { broadcastLeaderboard } from "@/lib/leaderboard";
 import { prisma } from "@/lib/prisma";
+import { broadcastSystemStatus } from "@/lib/systemStatus";
 
 type Context = {
   params: Promise<{ id: string }>;
@@ -31,6 +32,7 @@ export async function DELETE(_request: Request, { params }: Context) {
 
   await prisma.team.delete({ where: { id: team.id } });
   await broadcastLeaderboard();
+  await broadcastSystemStatus();
 
   return Response.json({ success: true });
 }

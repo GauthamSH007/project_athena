@@ -140,6 +140,9 @@ export const EventStateScalarFieldEnum = {
   isPaused: 'isPaused',
   ended: 'ended',
   announcement: 'announcement',
+  startedAt: 'startedAt',
+  activeSince: 'activeSince',
+  elapsedSeconds: 'elapsedSeconds',
   updatedAt: 'updatedAt'
 } as const
 

@@ -28,10 +28,12 @@ export type AggregateEventState = {
 
 export type EventStateAvgAggregateOutputType = {
   id: number | null
+  elapsedSeconds: number | null
 }
 
 export type EventStateSumAggregateOutputType = {
   id: number | null
+  elapsedSeconds: number | null
 }
 
 export type EventStateMinAggregateOutputType = {
@@ -40,6 +42,9 @@ export type EventStateMinAggregateOutputType = {
   isPaused: boolean | null
   ended: boolean | null
   announcement: string | null
+  startedAt: Date | null
+  activeSince: Date | null
+  elapsedSeconds: number | null
   updatedAt: Date | null
 }
 
@@ -49,6 +54,9 @@ export type EventStateMaxAggregateOutputType = {
   isPaused: boolean | null
   ended: boolean | null
   announcement: string | null
+  startedAt: Date | null
+  activeSince: Date | null
+  elapsedSeconds: number | null
   updatedAt: Date | null
 }
 
@@ -58,6 +66,9 @@ export type EventStateCountAggregateOutputType = {
   isPaused: number
   ended: number
   announcement: number
+  startedAt: number
+  activeSince: number
+  elapsedSeconds: number
   updatedAt: number
   _all: number
 }
@@ -65,10 +76,12 @@ export type EventStateCountAggregateOutputType = {
 
 export type EventStateAvgAggregateInputType = {
   id?: true
+  elapsedSeconds?: true
 }
 
 export type EventStateSumAggregateInputType = {
   id?: true
+  elapsedSeconds?: true
 }
 
 export type EventStateMinAggregateInputType = {
@@ -77,6 +90,9 @@ export type EventStateMinAggregateInputType = {
   isPaused?: true
   ended?: true
   announcement?: true
+  startedAt?: true
+  activeSince?: true
+  elapsedSeconds?: true
   updatedAt?: true
 }
 
@@ -86,6 +102,9 @@ export type EventStateMaxAggregateInputType = {
   isPaused?: true
   ended?: true
   announcement?: true
+  startedAt?: true
+  activeSince?: true
+  elapsedSeconds?: true
   updatedAt?: true
 }
 
@@ -95,6 +114,9 @@ export type EventStateCountAggregateInputType = {
   isPaused?: true
   ended?: true
   announcement?: true
+  startedAt?: true
+  activeSince?: true
+  elapsedSeconds?: true
   updatedAt?: true
   _all?: true
 }
@@ -191,6 +213,9 @@ export type EventStateGroupByOutputType = {
   isPaused: boolean
   ended: boolean
   announcement: string | null
+  startedAt: Date | null
+  activeSince: Date | null
+  elapsedSeconds: number
   updatedAt: Date
   _count: EventStateCountAggregateOutputType | null
   _avg: EventStateAvgAggregateOutputType | null
@@ -223,6 +248,9 @@ export type EventStateWhereInput = {
   isPaused?: Prisma.BoolFilter<"EventState"> | boolean
   ended?: Prisma.BoolFilter<"EventState"> | boolean
   announcement?: Prisma.StringNullableFilter<"EventState"> | string | null
+  startedAt?: Prisma.DateTimeNullableFilter<"EventState"> | Date | string | null
+  activeSince?: Prisma.DateTimeNullableFilter<"EventState"> | Date | string | null
+  elapsedSeconds?: Prisma.IntFilter<"EventState"> | number
   updatedAt?: Prisma.DateTimeFilter<"EventState"> | Date | string
 }
 
@@ -232,6 +260,9 @@ export type EventStateOrderByWithRelationInput = {
   isPaused?: Prisma.SortOrder
   ended?: Prisma.SortOrder
   announcement?: Prisma.SortOrderInput | Prisma.SortOrder
+  startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeSince?: Prisma.SortOrderInput | Prisma.SortOrder
+  elapsedSeconds?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -244,6 +275,9 @@ export type EventStateWhereUniqueInput = Prisma.AtLeast<{
   isPaused?: Prisma.BoolFilter<"EventState"> | boolean
   ended?: Prisma.BoolFilter<"EventState"> | boolean
   announcement?: Prisma.StringNullableFilter<"EventState"> | string | null
+  startedAt?: Prisma.DateTimeNullableFilter<"EventState"> | Date | string | null
+  activeSince?: Prisma.DateTimeNullableFilter<"EventState"> | Date | string | null
+  elapsedSeconds?: Prisma.IntFilter<"EventState"> | number
   updatedAt?: Prisma.DateTimeFilter<"EventState"> | Date | string
 }, "id">
 
@@ -253,6 +287,9 @@ export type EventStateOrderByWithAggregationInput = {
   isPaused?: Prisma.SortOrder
   ended?: Prisma.SortOrder
   announcement?: Prisma.SortOrderInput | Prisma.SortOrder
+  startedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeSince?: Prisma.SortOrderInput | Prisma.SortOrder
+  elapsedSeconds?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.EventStateCountOrderByAggregateInput
   _avg?: Prisma.EventStateAvgOrderByAggregateInput
@@ -270,6 +307,9 @@ export type EventStateScalarWhereWithAggregatesInput = {
   isPaused?: Prisma.BoolWithAggregatesFilter<"EventState"> | boolean
   ended?: Prisma.BoolWithAggregatesFilter<"EventState"> | boolean
   announcement?: Prisma.StringNullableWithAggregatesFilter<"EventState"> | string | null
+  startedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"EventState"> | Date | string | null
+  activeSince?: Prisma.DateTimeNullableWithAggregatesFilter<"EventState"> | Date | string | null
+  elapsedSeconds?: Prisma.IntWithAggregatesFilter<"EventState"> | number
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"EventState"> | Date | string
 }
 
@@ -279,6 +319,9 @@ export type EventStateCreateInput = {
   isPaused?: boolean
   ended?: boolean
   announcement?: string | null
+  startedAt?: Date | string | null
+  activeSince?: Date | string | null
+  elapsedSeconds?: number
   updatedAt?: Date | string
 }
 
@@ -288,6 +331,9 @@ export type EventStateUncheckedCreateInput = {
   isPaused?: boolean
   ended?: boolean
   announcement?: string | null
+  startedAt?: Date | string | null
+  activeSince?: Date | string | null
+  elapsedSeconds?: number
   updatedAt?: Date | string
 }
 
@@ -297,6 +343,9 @@ export type EventStateUpdateInput = {
   isPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ended?: Prisma.BoolFieldUpdateOperationsInput | boolean
   announcement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeSince?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  elapsedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -306,6 +355,9 @@ export type EventStateUncheckedUpdateInput = {
   isPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ended?: Prisma.BoolFieldUpdateOperationsInput | boolean
   announcement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeSince?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  elapsedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -315,6 +367,9 @@ export type EventStateCreateManyInput = {
   isPaused?: boolean
   ended?: boolean
   announcement?: string | null
+  startedAt?: Date | string | null
+  activeSince?: Date | string | null
+  elapsedSeconds?: number
   updatedAt?: Date | string
 }
 
@@ -324,6 +379,9 @@ export type EventStateUpdateManyMutationInput = {
   isPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ended?: Prisma.BoolFieldUpdateOperationsInput | boolean
   announcement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeSince?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  elapsedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -333,6 +391,9 @@ export type EventStateUncheckedUpdateManyInput = {
   isPaused?: Prisma.BoolFieldUpdateOperationsInput | boolean
   ended?: Prisma.BoolFieldUpdateOperationsInput | boolean
   announcement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activeSince?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  elapsedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -342,11 +403,15 @@ export type EventStateCountOrderByAggregateInput = {
   isPaused?: Prisma.SortOrder
   ended?: Prisma.SortOrder
   announcement?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  activeSince?: Prisma.SortOrder
+  elapsedSeconds?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type EventStateAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  elapsedSeconds?: Prisma.SortOrder
 }
 
 export type EventStateMaxOrderByAggregateInput = {
@@ -355,6 +420,9 @@ export type EventStateMaxOrderByAggregateInput = {
   isPaused?: Prisma.SortOrder
   ended?: Prisma.SortOrder
   announcement?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  activeSince?: Prisma.SortOrder
+  elapsedSeconds?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -364,11 +432,15 @@ export type EventStateMinOrderByAggregateInput = {
   isPaused?: Prisma.SortOrder
   ended?: Prisma.SortOrder
   announcement?: Prisma.SortOrder
+  startedAt?: Prisma.SortOrder
+  activeSince?: Prisma.SortOrder
+  elapsedSeconds?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type EventStateSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  elapsedSeconds?: Prisma.SortOrder
 }
 
 export type NullableStringFieldUpdateOperationsInput = {
@@ -383,6 +455,9 @@ export type EventStateSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   isPaused?: boolean
   ended?: boolean
   announcement?: boolean
+  startedAt?: boolean
+  activeSince?: boolean
+  elapsedSeconds?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["eventState"]>
 
@@ -392,6 +467,9 @@ export type EventStateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   isPaused?: boolean
   ended?: boolean
   announcement?: boolean
+  startedAt?: boolean
+  activeSince?: boolean
+  elapsedSeconds?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["eventState"]>
 
@@ -401,6 +479,9 @@ export type EventStateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   isPaused?: boolean
   ended?: boolean
   announcement?: boolean
+  startedAt?: boolean
+  activeSince?: boolean
+  elapsedSeconds?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["eventState"]>
 
@@ -410,10 +491,13 @@ export type EventStateSelectScalar = {
   isPaused?: boolean
   ended?: boolean
   announcement?: boolean
+  startedAt?: boolean
+  activeSince?: boolean
+  elapsedSeconds?: boolean
   updatedAt?: boolean
 }
 
-export type EventStateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "isLive" | "isPaused" | "ended" | "announcement" | "updatedAt", ExtArgs["result"]["eventState"]>
+export type EventStateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "isLive" | "isPaused" | "ended" | "announcement" | "startedAt" | "activeSince" | "elapsedSeconds" | "updatedAt", ExtArgs["result"]["eventState"]>
 
 export type $EventStatePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "EventState"
@@ -424,6 +508,9 @@ export type $EventStatePayload<ExtArgs extends runtime.Types.Extensions.Internal
     isPaused: boolean
     ended: boolean
     announcement: string | null
+    startedAt: Date | null
+    activeSince: Date | null
+    elapsedSeconds: number
     updatedAt: Date
   }, ExtArgs["result"]["eventState"]>
   composites: {}
@@ -853,6 +940,9 @@ export interface EventStateFieldRefs {
   readonly isPaused: Prisma.FieldRef<"EventState", 'Boolean'>
   readonly ended: Prisma.FieldRef<"EventState", 'Boolean'>
   readonly announcement: Prisma.FieldRef<"EventState", 'String'>
+  readonly startedAt: Prisma.FieldRef<"EventState", 'DateTime'>
+  readonly activeSince: Prisma.FieldRef<"EventState", 'DateTime'>
+  readonly elapsedSeconds: Prisma.FieldRef<"EventState", 'Int'>
   readonly updatedAt: Prisma.FieldRef<"EventState", 'DateTime'>
 }
     

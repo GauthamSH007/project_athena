@@ -4,6 +4,7 @@ import { useGame } from "@/lib/gamecontext";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import MiniProgressBar from "@/components/miniProgressBar";
 
 export default function PuzzleSidebar() {
   const {
@@ -44,6 +45,8 @@ export default function PuzzleSidebar() {
         <p className="px-3 text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
           Memories
         </p>
+        <br></br>
+        <MiniProgressBar />
 
         <div className="mt-4 space-y-2">
 

@@ -24,6 +24,8 @@ export default function GamePage() {
     currentPuzzle <= 7 && dismissedStoryPuzzle !== currentPuzzle;
 
   useEffect(() => {
+    if (!currentPuzzle) return;
+
     if (currentPuzzle === 8) {
       return;
     }
@@ -95,12 +97,12 @@ export default function GamePage() {
               </button>
             )}
 
-            <PuzzleRenderer puzzle={currentPuzzle} />
+            {currentPuzzle && (
+                <PuzzleRenderer puzzle={currentPuzzle} />
+            )}
 
-            {currentPuzzle !== 8 && (
-                <AnswerBox
-                puzzle={currentPuzzle}
-                />
+            {currentPuzzle && currentPuzzle !== 8 && (
+                <AnswerBox puzzle={currentPuzzle} />
             )}
         </div>
 

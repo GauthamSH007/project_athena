@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useGame } from "@/lib/gamecontext";
 import ParticipantShell from "@/components/participantShell";
+import ProgressBar from "@/components/dashboard/progressBar";
 
 export default function Dashboard() {
   const {
@@ -20,19 +21,25 @@ export default function Dashboard() {
           projectAthena-campaign2026
         </p>
 
-        {/* TITLE */}
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          {/* TITLE */}
+          <div className="min-w-0">
 
-          <p className="text-sm font-semibold tracking-[0.3em] text-slate-500">
-            RSET NDLI PRESENTS
-          </p>
+            <p className="text-sm font-semibold tracking-[0.3em] text-slate-500">
+              RSET NDLI PRESENTS
+            </p>
 
-          <h1 className="mt-3 text-5xl font-black tracking-tight text-slate-900 md:text-6xl">
-            THE GHOST PROTOCOL
-          </h1>
+            <h1 className="mt-3 whitespace-nowrap text-5xl font-black tracking-tight text-slate-900 md:text-6xl">
+              THE GHOST PROTOCOL
+            </h1>
 
+          </div>
+
+          {/* PROGRESS */}
+          {/*<div className="w-full max-w-md lg:ml-auto lg:min-w-[320px] lg:flex-shrink-0">*/}
+            <ProgressBar />
+          {/*</div>*/}
         </div>
-
         {/* WELCOME */}
         <section className="mt-10 max-w-4xl">
 
@@ -70,13 +77,45 @@ export default function Dashboard() {
 
           <div className="mt-6 min-h-[180px] rounded-xl border border-dashed border-slate-300 p-6 text-slate-400">
             <p>
-              Add your official event rules and participant
-              instructions here.
+              1. System & Hardware Usage
             </p>
-
             <p className="mt-3 text-sm">
-              This section is intentionally left editable.
+              One Machine Per Team : No Internet Access : Provided Reference Materials #Archives.
             </p>
+            <br></br>
+            <p>
+              2. Mobile Phones & Electronic Devices
+            </p>
+            <p className="mt-3 text-sm">
+              All mobile phones, and E-devices must be turned off and placed in your bags/pockets before the event.<br></br>
+              Violation of this will result in disqualification.
+            </p>
+            <br></br>
+            <p>
+              3. Fair Play & Anti-Cheating
+            </p>
+            <p className="mt-3 text-sm">
+              Teams must work strictly on their own. Looking at another team's
+              screen, sharing answers, or taking hints from neighboring workstations is strictly forbidden.<br></br>
+              Prizes (1st, 2nd, and 3rd place) will be awarded strictly based on the order of completion
+              time.<br></br>
+              You have the full 4-hour lab window to complete the experience. Take your
+              time, enjoy the story, and solve the puzzles systematically.
+            </p>
+            <br></br>
+            <p>
+              4. Lab Etiquette & Invigilators
+            </p>
+            <p className="mt-3 text-sm">
+              Need Assistance? If you experience a hardware malfunction or system freeze, raise your
+              hand to alert a volunteer or invigilator immediately.<br></br>
+              Volunteers cannot give puzzle hints. They are present only to ensure technical stability and
+              enforce event rules.<br></br>
+              Respect the Equipment: Treat all lab hardware, desks, and event props with care.
+              <br></br><br></br></p>
+            <center><p><b>"Your intellect is your only weapon. Good luck, Operatives."</b><br></br>
+              — RSET NDLI
+              </p></center>
           </div>
 
         </section>
@@ -131,7 +170,7 @@ export default function Dashboard() {
 
             <div className="rounded-xl bg-slate-50 p-5">
               <p className="font-semibold text-slate-700">
-                Developer
+                Lead Dev
               </p>
 
               <p className="mt-1 text-slate-600">
@@ -165,7 +204,11 @@ export default function Dashboard() {
               </p>
 
               <p className="mt-1 text-slate-600">
-                Add contributors, faculty, organizers and volunteers here.
+               LoginInterface - MariaJoe Joshy, S3 ECB<br></br>
+                PuzzleDesign - Cyril Bijoy and Team<br></br>
+                Storyline - Cyril Bijoy, S5 ECA<br></br>
+                Graphics - Gautham S H and Team<br></br>
+                Testing - Dhrishya Pradeep, S7 ECA<br></br>
               </p>
             </div>
 

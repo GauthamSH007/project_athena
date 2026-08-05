@@ -112,7 +112,7 @@ export default function CCode() {
       <div className="grid gap-5 md:grid-cols-2">
         <div className="rounded-2xl border p-5">
           <h2 className="font-semibold text-blue-950">
-            Section 1 — Array Lookup
+            Section 1: Array Indexing
           </h2>
 
           <p className="mt-2 text-sm text-blue-950">
@@ -123,43 +123,33 @@ export default function CCode() {
 
         <div className="rounded-2xl border p-5 ">
           <h2 className="font-semibold text-blue-950">
-            Section 2 — ASCII Math Shifting
+            Section 2: Letter Shifting
           </h2>
 
           <p className="mt-2 text-sm text-blue-950">
-            Evaluate the character arithmetic and recover the
-            shifted letters. (e.g., 'H' + 1)
+            -1 means go back, +1 means go forward. Apply this rule to each character to reveal the message.
+
           </p>
         </div>
 
         <div className="rounded-2xl border p-5 ">
           <h2 className="font-semibold text-blue-950">
-            Section 3 — Decimal Equations
+            Section 3: Math to Numbers
           </h2>
 
           <p className="mt-2 text-sm text-blue-950">
-            Solve the math equations to calculate the decimal values (e.g., 66).
+            Do simple math for each variable (e.g., $60 + 6 = 66$). <br></br>The output is just those 6 numbers printed with spaces between them.
+.
           </p>
         </div>
 
         <div className="rounded-2xl border p-5">
           <h2 className="font-semibold text-blue-950">
-            Section 4 — Matrix Navigation
+            Section 4: Grid Coordinates
           </h2>
 
           <p className="mt-2 text-sm text-blue-950">
-            Follow each <code>grid[row][column]</code> lookup.
-          </p>
-        </div>
-
-        <div className="rounded-2xl border p-5 md:col-span-2">
-          <h2 className="font-semibold text-blue-950">
-            Section 5 — Binary-Style Output
-          </h2>
-
-          <p className="mt-2 text-sm text-blue-950">
-            Calculate each output and use the binary column of
-            your ASCII reference to decode the final word.
+            Follow each <code>grid[row][column]</code> lookup.Remember arrays start at 0,<br></br> so row 2 is the 3rd line down, and column 7 is the 8th character across.
           </p>
         </div>
       </div>

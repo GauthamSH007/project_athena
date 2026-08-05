@@ -158,7 +158,7 @@ export default function MetadataDecoder() {
         </p>
 
         <h1 className="mt-3 text-5xl font-black">
-          Metadata Recovery Terminal
+          Metadata Recovery Tool
         </h1>
 
         <p className="mt-4 text-slate-400">

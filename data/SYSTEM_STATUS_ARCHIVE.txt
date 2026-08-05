@@ -1,0 +1,112 @@
+SYSTEM STATUS
+ARCHIVE CORE MONITOR      (This is the first screen admins should see.)
+
+
+🟢 Event Status
+ARCHIVE STATUS
+──────────────
+                                                
+Status        : ACTIVE                            (Color changes automatically: 🟢 Active	🟡 Waiting   🔴 Ended)
+Start Time    : 10:00 AM
+Elapsed Time  : 01:42:18
+
+			
+	
+🟢 Overall Progress
+
+A big progress bar.
+
+███████████████░░░░░░░░ 61%                                This instantly tells you how far the competition has progressed.
+
+Based on
+
+(sum of all unlocked puzzles)
+/(total teams × total puzzles)
+
+
+
+🟢 Puzzle Distribution
+
+A chart or cards like
+
+Puzzle 1  ████████████  12 teams                                (This is incredibly useful.You immediately know where people are getting stuck.)
+Puzzle 2  ████████       8 teams
+Puzzle 3  ████           4 teams
+Puzzle 4  ██             2 teams
+Puzzle 5                 0
+Puzzle 6                 0
+Puzzle 7                 0
+Puzzle 8                 0
+
+
+🟢 Team Status Table
+Team                Current Puzzle    Finished                                       (Can also color-code Green → finished Blue → active)
+
+Alpha                     4            ❌
+Bravo                     3            ❌
+Charlie                   6            ❌
+Delta                     2            ❌
+Echo                      8            ✅
+
+
+🟢 Completion Count
+Teams Finished
+3 / 20
+
+
+
+🟢 Current Leaderboard Preview
+
+Just top five
+                                                        (Clicking opens full leaderboard.)
+1 Alpha
+2 Charlie
+3 Delta
+4 Bravo
+5 Echo
+
+
+
+
+
+🟢 Archive Health
+                                                                  (Pure cosmetic but looks amazing.)
+Just for immersion.
+
+SYSTEM HEALTH
+
+Integrity ............. 100%
+Memory Fragments ...... Stable
+Archive Core .......... Online
+Spirit Activity ....... Normal
+
+
+
+
+🟢 Live Log
+
+Shows latest actions.
+                                                (Very cool for admins.)
+10:14
+Team Delta restored Memory 2
+
+10:17
+Team Alpha restored Memory 3
+
+10:19
+Team Charlie restored Memory 4
+
+
+
+🟢 Timer
+                               (No need to check another clock.)
+Large timer
+
+01 : 43 : 22
+
+
+
+
+
+
+

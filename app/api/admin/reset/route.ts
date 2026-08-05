@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
 import { broadcastLeaderboard } from "@/lib/leaderboard";
+import { broadcastSystemStatus } from "@/lib/systemStatus";
 
 export async function POST(request: Request) {
 
@@ -40,6 +41,7 @@ export async function POST(request: Request) {
   });
 
   await broadcastLeaderboard();
+  await broadcastSystemStatus();
 
   return Response.json({
     success: true,

@@ -5,6 +5,7 @@ import AdminBackGuard from "@/components/adminBackGuard";
 import Leaderboard from "@/components/admin/leaderboard";
 import TeamManager from "@/components/admin/teamManager";
 import EventControl from "@/components/admin/eventControl";
+import SystemStatus from "@/components/systemStatus";
 
 import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
 
@@ -110,10 +111,7 @@ export default async function AdminPage() {
 
         <EventControl />
 
-        <AdminCard
-          title="System Status"
-          description="Monitor the event."
-        />
+        <SystemStatus />
 
       </div>
 

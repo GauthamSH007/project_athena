@@ -8,7 +8,7 @@ export default function Footer() {
           ©project athena2026 presents THE GHOST PROTOCOL. All rights reserved.
         </p>
         <p className="text-sm text-gray-500">
-          Dev by GauthamSubramanianHariram
+          Developed by GauthamSubramanianHariram
         </p>
 
         <p className="text-sm text-gray-500">

@@ -148,12 +148,12 @@ export default function Stegano() {
           </div>
 
           <a
-            href="/tools/metadata"
+            href="/toolMetadata"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-8 block rounded-xl bg-amber-500 py-3 text-center font-bold text-slate-950 transition hover:bg-amber-400"
           >
-            Equip Artifact
+            Equip gadget
           </a>
 
         </div>
