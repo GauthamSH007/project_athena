@@ -1,8 +1,5 @@
 import { getCurrentAdmin } from "@/lib/auth/getCurrentAdmin";
-import {
-  getSystemStatus,
-  subscribeToSystemStatus,
-} from "@/lib/systemStatus";
+import {getSystemStatus, subscribeToSystemStatus,} from "@/lib/systemStatus";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
