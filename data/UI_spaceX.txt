@@ -1,0 +1,371 @@
+I want you to implement a full-screen animated "spaceship traveling through space" background to my project.
+
+IMPORTANT REQUIREMENT:
+This animation must work COMPLETELY OFFLINE.
+
+Do NOT use:
+- external APIs
+- CDN resources
+- external images
+- downloaded textures
+- remote fonts
+- online services
+- runtime network requests
+- Three.js
+- any heavy animation library
+
+Use only:
+- React
+- TypeScript
+- HTML Canvas API
+- requestAnimationFrame
+- CSS/Tailwind already available in the project
+
+VISUAL CONCEPT:
+
+The background should simulate traveling forward through deep space at high speed.
+
+Imagine looking through the front window of a spaceship.
+
+The space background should be nearly pitch black.
+
+Hundreds of stars should appear to exist in a 3D space in front of the camera.
+
+The stars must appear to originate near a vanishing point around the CENTER of the screen and travel outward toward the edges.
+
+The visual effect should feel like:
+
+- the spaceship is moving forward
+- stars are approaching the viewer
+- distant stars are tiny
+- approaching stars become larger
+- approaching stars become brighter
+- fast stars create subtle streaks/trails
+- stars eventually pass the camera
+- passed stars respawn far away
+
+IMPORTANT:
+
+Do NOT simply move random 2D dots.
+
+The animation must simulate DEPTH.
+
+Use a fake 3D projection system.
+
+
+IMPLEMENTATION:
+
+Create a reusable component:
+
+components/SpaceWarp.tsx
+
+It must be a CLIENT COMPONENT.
+
+Use a single HTML Canvas.
+
+The canvas should:
+
+- cover the entire viewport
+- use position: fixed
+- inset: 0
+- width: 100vw
+- height: 100vh
+- pointer-events: none
+- stay behind all UI
+- never interfere with buttons, inputs, scrolling or clicks
+
+The foreground application UI must remain completely functional.
+
+Do not redesign or modify unrelated UI.
+
+
+STAR MODEL:
+
+Each star should have values similar to:
+
+x
+y
+z
+previousZ
+
+Generate stars inside a virtual 3D volume.
+
+Example concept:
+
+x = random horizontal position around the center
+y = random vertical position around the center
+z = random depth
+
+The stars should move TOWARD the camera by decreasing z.
+
+Example:
+
+z -= speed * deltaTime
+
+Do not use React state for star positions.
+
+Use refs or normal variables.
+
+React must NOT re-render every animation frame.
+
+
+3D PROJECTION:
+
+Project each star onto the 2D canvas.
+
+Conceptually:
+
+screenX = centerX + (x / z) * perspective
+
+screenY = centerY + (y / z) * perspective
+
+This projection is essential.
+
+As z becomes smaller:
+
+- the star should move farther away from the center
+- the star should appear larger
+- the star should become brighter
+
+Use the previous z position to calculate the previous screen position.
+
+Draw a subtle line between:
+
+previousScreenX / previousScreenY
+
+and:
+
+screenX / screenY
+
+This should create a motion trail.
+
+The trails should be subtle.
+
+Do not turn every star into a long bright line.
+
+The effect should feel cinematic.
+
+
+STAR RESET:
+
+
+Reset a star when:
+
+- z becomes too close to the camera
+OR
+- its projected position leaves the visible area
+
+When resetting:
+
+- give it a new random x
+- give it a new random y
+- place it far away using a large z value
+
+This should create a seamless infinite space effect.
+
+There should be no visible popping if possible.
+
+
+VISUAL STYLE:
+
+
+Background:
+
+#000000 or near black.
+
+Stars:
+
+Mostly:
+
+- white
+- light gray
+- slightly different brightness levels
+
+Avoid:
+
+- colorful nebulae
+- planets
+- galaxies
+- excessive colors
+- excessive glow
+- flashy effects
+
+Keep the design:
+
+- cinematic
+- futuristic
+- immersive
+- minimal
+- elegant
+
+The center should clearly behave like a vanishing point.
+
+
+PERFORMANCE:
+
+
+Use requestAnimationFrame.
+
+Use deltaTime so animation speed remains reasonably consistent.
+
+Use a reasonable number of stars.
+
+Approximately:
+
+Desktop:
+400–600 stars
+
+Smaller/mobile screens:
+reduce star count if needed.
+
+Do not allocate unnecessary objects inside every animation frame.
+
+Use one canvas only.
+
+Correctly handle:
+
+window.devicePixelRatio
+
+However, cap DPR if necessary to avoid excessive GPU/CPU load.
+
+The animation must remain smooth on a normal laptop.
+
+Add proper cleanup:
+
+- cancelAnimationFrame
+- remove resize listeners
+
+
+RESIZE HANDLING:
+
+
+When the browser window changes size:
+
+- resize the canvas correctly
+- update the center point
+- preserve correct animation behavior
+
+The effect should work on:
+
+- desktop
+- laptop
+- tablet
+- mobile
+
+
+ACCESSIBILITY:
+
+
+Respect:
+
+prefers-reduced-motion
+
+If reduced motion is enabled:
+
+- stop the animation
+OR
+- render a static sparse starfield
+
+Do not continuously animate for users who prefer reduced motion.
+
+
+GLOBAL INTEGRATION:
+
+Inspect my existing Next.js project structure first.
+
+Find the correct global location to mount this background.
+
+The SpaceWarp component should appear globally behind the application.
+
+Do not duplicate the canvas unnecessarily on every page.
+
+The ideal structure should conceptually be:
+
+<SpaceWarp />
+
+<Application UI />
+
+Ensure the UI has a higher stacking layer than SpaceWarp.
+
+Do not break:
+
+- routing
+- layouts
+- server components
+- client components
+- existing authentication
+- existing application functionality
+
+If necessary, add a wrapper that establishes the correct stacking context.
+
+
+IMPORTANT IMPLEMENTATION RULE:
+
+
+Do NOT use React state inside the animation loop.
+
+Correct approach:
+
+Canvas ref
++
+useEffect
++
+requestAnimationFrame
++
+mutable star data
+
+The canvas animation should operate independently from React rendering.
+
+
+OPTIONAL VISUAL POLISH:
+
+Add a very subtle vignette around the edges of the screen if it improves immersion.
+
+The edges can be slightly darker than the center.
+
+Do not make the vignette so strong that the animation becomes invisible.
+
+The foreground UI must remain readable.
+
+
+FINAL EXPERIENCE:
+
+
+When I open the application, I should immediately feel like:
+
+"I am inside a spaceship moving forward through deep space."
+
+Stars should continuously:
+
+appear distant near the center
+→ move outward
+→ grow larger
+→ become brighter
+→ create subtle trails
+→ pass the camera
+→ respawn far away
+
+The effect must be seamless and infinite.
+
+
+FINAL CHECK:
+
+
+After implementing:
+
+1. Check all TypeScript errors.
+2. Run the appropriate lint/typecheck/build commands available in the project.
+3. Fix any errors introduced by your changes.
+4. Do not modify unrelated project functionality.
+5. Tell me exactly:
+   - which files were created
+   - which existing files were modified
+   - where the SpaceWarp component is mounted
+   - how the animation works
+   - how I can adjust speed and star density
+
+REMEMBER:
+
+The completed background must work fully OFFLINE after the project dependencies already installed locally are available.
+
+There must be NO runtime dependency on the internet.

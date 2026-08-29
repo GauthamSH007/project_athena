@@ -75,17 +75,17 @@ export default function AnswerBox({ puzzle }: Props) {
     }
 
     return (
-        <div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-white/15 bg-slate-950/75 p-8 text-slate-100 shadow-sm backdrop-blur-sm">
 
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-slate-400">
                 SYSTEM
             </p>
 
-            <h2 className="mt-2 text-3xl font-black text-slate-900">
+            <h2 className="mt-2 text-3xl font-black text-white">
                 Recovered Key
             </h2>
 
-            <p className="mt-3 text-slate-600">
+            <p className="mt-3 text-slate-300">
                 Enter the reconstructed keyword obtained from this memory.
             </p>
 
@@ -98,8 +98,8 @@ export default function AnswerBox({ puzzle }: Props) {
                 w-full
                 rounded-xl
                 border
-                border-slate-300
-                bg-slate-50
+                border-slate-600
+                bg-slate-900
                 px-5
                 py-4
                 text-center
@@ -107,10 +107,10 @@ export default function AnswerBox({ puzzle }: Props) {
                 font-bold
                 uppercase
                 tracking-[0.3em]
-                text-slate-900
+                text-white
                 outline-none
                 transition
-                focus:border-slate-900
+                focus:border-cyan-400
                 "
             />
 
@@ -133,7 +133,7 @@ export default function AnswerBox({ puzzle }: Props) {
             >
                 VERIFY MEMORY
             </button>
-            <p className="mt-4 text-center text-sm text-slate-600">
+            <p className="mt-4 text-center text-sm text-slate-300">
                 {message}
             </p>
         </div>

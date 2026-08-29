@@ -15,19 +15,19 @@ export default function ParticipantShell({
   return (
     <AuthGuard>
       <EventGuard>
-      <div className="min-h-screen bg-slate-50">
+      <div className="participant-space min-h-screen bg-transparent text-slate-100">
 
         <div className="flex min-h-screen">
 
             {/* SIDEBAR */}
-            <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white md:block">
+            <aside className="hidden w-64 shrink-0 border-r border-white/15 bg-slate-950/65 backdrop-blur-sm md:block">
             <PuzzleSidebar />
             </aside>
 
             {/* MAIN AREA */}
             <div className="flex min-w-0 flex-1 flex-col">
 
-            <Navbar />
+            <Navbar immersive />
 
             <main className="flex-1">
                 {children}

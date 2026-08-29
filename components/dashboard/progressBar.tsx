@@ -44,9 +44,7 @@ export default function ProgressBar() {
         <div
             className="
                 rounded-2xl
-                border
-                border-slate-700
-                bg-slate-900
+                bg-slate-950/10
                 p-6
             "
         >

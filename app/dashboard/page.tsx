@@ -14,14 +14,14 @@ export default function Dashboard() {
   return (
     <ParticipantShell>
 
-      <div className="mx-auto max-w-6xl px-6 py-10 md:px-10">
+      <div className="dashboard-space mx-auto max-w-6xl px-6 py-10 md:px-10">
 
         {/* CAMPAIGN LABEL */}
         <p className="text-xs font-semibold lowercase tracking-[0.3em] text-slate-400">
           projectAthena-campaign2026
         </p>
 
-        <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,24rem)] lg:items-start lg:gap-10">
           {/* TITLE */}
           <div className="min-w-0">
 
@@ -35,10 +35,9 @@ export default function Dashboard() {
 
           </div>
 
-          {/* PROGRESS */}
-          {/*<div className="w-full max-w-md lg:ml-auto lg:min-w-[320px] lg:flex-shrink-0">*/}
+          <div className="w-full lg:justify-self-end">
             <ProgressBar />
-          {/*</div>*/}
+          </div>
         </div>
         {/* WELCOME */}
         <section className="mt-10 max-w-4xl">

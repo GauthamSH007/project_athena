@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: transparent;
+  --foreground: #ededed;
 }
 
 /*@theme inline {
@@ -14,7 +14,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: transparent;
     --foreground: #ededed;
   }
 }
@@ -23,6 +23,70 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body::after {
+  background: radial-gradient(ellipse at center, transparent 42%, rgb(0 0 0 / 0.48) 100%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: 1;
+}
+
+/* The participant puzzle screens intentionally expose the space canvas. */
+.participant-space .text-blue-950,
+.participant-space .text-slate-950,
+.participant-space .text-slate-900,
+.participant-space .text-slate-800,
+.participant-space .text-slate-700,
+.participant-space .text-slate-600 {
+  color: #f1f5f9;
+}
+
+.participant-space .bg-slate-50,
+.participant-space .bg-yellow-50,
+.participant-space .bg-amber-50 {
+  background-color: rgb(15 23 42 / 0.8);
+}
+
+/* Preserve the deliberately light crossword cells and floor-plan surface. */
+.participant-space .bg-white .text-blue-950,
+.participant-space .bg-yellow-200 .text-blue-950,
+.participant-space .bg-white input,
+.participant-space .bg-yellow-200 input {
+  color: #172554;
+}
+
+/* Participant home panels use the same readable glass treatment as puzzles. */
+.dashboard-space .bg-white,
+.dashboard-space .bg-slate-50 {
+  background-color: rgb(15 23 42 / 0.76);
+}
+
+.dashboard-space .border-slate-300 {
+  border-color: rgb(255 255 255 / 0.2);
+}
+
+.dashboard-space .text-slate-900,
+.dashboard-space .text-slate-800,
+.dashboard-space .text-slate-700 {
+  color: #f8fafc;
+}
+
+.dashboard-space .text-slate-600,
+.dashboard-space .text-slate-500 {
+  color: #cbd5e1;
+}
+
+/* The metadata tool shares the participant space background and glass panels. */
+.metadata-space .bg-slate-900 {
+  background-color: rgb(15 23 42 / 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.metadata-space .bg-slate-950 {
+  background-color: rgb(2 6 23 / 0.68);
 }
 
 @keyframes screenFlash {

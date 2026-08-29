@@ -117,7 +117,7 @@ export default function Research() {
       </div>
 
       {/* STORY */}
-      <div className="rounded-2xl border border-slate-300 bg-slate-950 p-7 text-slate-200">
+      <div className="rounded-2xl border border-slate-300 bg-slate-950/50 p-7 text-slate-200">
 
         <p className="leading-8">
           The paper discusses Wireless Sensor Networks, malicious node detection, APSO optimization, and secure routing under 
@@ -185,13 +185,13 @@ export default function Research() {
       </div>
 
       {/* EXTRACTION */}
-      <div className="rounded-2xl border border-amber-300 bg-amber-50 p-6">
+      <div className="rounded-2xl border border-amber-300 bg-slate-950/10 bg-amber-50 p-6">
 
         <h2 className="text-xl font-semibold text-slate-700">
           Hidden Extraction
         </h2>
 
-        <p className="mt-3 text-slate-600">
+        <p className="mt-3 text-slate-600 bg-slate-950/10">
           Assemble the emphasized letters in reading order.
           Determine which cipher was used.
           Enter the decrypted string into the verification field.

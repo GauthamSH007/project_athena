@@ -18,7 +18,7 @@ export default function Stegano() {
       </div>
 
       {/* STORY */}
-      <div className="rounded-2xl border border-slate-300 bg-slate-950 p-7 text-slate-200">
+      <div className="rounded-2xl border border-slate-300 bg-slate-950/50 p-7 text-slate-200">
 
         <p className="leading-8">
           Memory_07 opens to a single, faded black-and-white

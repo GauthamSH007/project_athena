@@ -27,7 +27,7 @@ export default function PuzzleSidebar() {
     <div className="flex h-screen flex-col">
 
       {/* LOGO */}
-      <div className="flex h-24 items-center justify-center border-b border-slate-200 px-6">
+      <div className="flex h-24 items-center justify-center border-b border-white/15 px-6">
         <Link href="/dashboard">
           <Image
             src="/logos/ndli.png"
@@ -66,10 +66,10 @@ export default function PuzzleSidebar() {
                 onClick={() => openPuzzle(puzzle)}
                 className={`w-full rounded-xl px-4 py-3 text-left transition-all ${
                   current
-                    ? "bg-slate-900 text-white"
+                    ? "bg-white/15 text-white"
                     : unlocked
-                    ? "text-slate-700 hover:bg-slate-100 hover:translate-x-1"
-                    : "cursor-not-allowed text-slate-300"
+                    ? "text-slate-200 hover:bg-white/10 hover:translate-x-1"
+                    : "cursor-not-allowed text-slate-600"
                 }`}
               >
                 <div className="flex items-center gap-3">

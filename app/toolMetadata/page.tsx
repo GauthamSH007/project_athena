@@ -149,7 +149,7 @@ export default function MetadataDecoder() {
 
   return (
 
-    <main className="min-h-screen bg-slate-950 text-white">
+    <main className="metadata-space min-h-screen bg-transparent text-white">
 
       <div className="mx-auto max-w-5xl p-10">
 
@@ -165,7 +165,7 @@ export default function MetadataDecoder() {
           Upload an archive file to inspect its digital metadata.
         </p>
 
-        <div className="mt-10 rounded-2xl border border-slate-700 bg-slate-900 p-8">
+        <div className="mt-10 rounded-2xl border border-slate-700 bg-slate-900/50 p-8">
 
           <input
             type="file"
@@ -193,7 +193,7 @@ export default function MetadataDecoder() {
                   rounded-2xl
                   border
                   border-slate-700
-                  bg-slate-900
+                  bg-slate-900/30
                   p-6
                 "
               >
@@ -250,7 +250,7 @@ export default function MetadataDecoder() {
                   rounded-2xl
                   border
                   border-slate-700
-                  bg-slate-900
+                  bg-slate-900/30
                   p-8
                 "
               >
@@ -398,7 +398,7 @@ export default function MetadataDecoder() {
 
             </div>*/}
 
-            <div className="mt-10 rounded-2xl border border-emerald-500/40 bg-slate-900 p-8">
+            <div className="mt-10 rounded-2xl border border-emerald-500/40 bg-slate-900/70 p-8">
 
               <center><p className="text-sm uppercase tracking-[0.35em] text-emerald-400">
                 ARCHIVE RESTORATION PROTOCOL
