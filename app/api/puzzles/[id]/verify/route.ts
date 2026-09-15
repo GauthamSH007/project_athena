@@ -122,18 +122,16 @@ export async function POST(
       await broadcastLeaderboard();
       await broadcastSystemStatus();
 
-  } else if (
-      puzzleId === CONFIG.TOTAL_PUZZLES &&
-      puzzleId === progress.highestUnlocked &&
-      !progress.finished
-  ) {
-      await prisma.teamProgress.update({
-        where: { teamId: team.id },
-        data: {
-          finished: true,
-          finishTime: new Date(),
-        },
-      });
+  } else if (puzzleId === CONFIG.TOTAL_PUZZLES) {
+      if (!progress.finished) {
+        await prisma.teamProgress.update({
+          where: { teamId: team.id },
+          data: {
+            finished: true,
+            finishTime: new Date(),
+          },
+        });
+      }
 
       newlyUnlocked = true;
       await broadcastLeaderboard();

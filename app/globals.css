@@ -138,3 +138,42 @@ body::after {
     transform-origin: left;
   }
 }
+
+@keyframes finaleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.finale-screen::after {
+  animation: finaleScan 6s linear infinite;
+  background: linear-gradient(to bottom, transparent, rgb(103 232 249 / 0.12), transparent);
+  content: "";
+  inset: -40% 0 auto;
+  height: 30%;
+  pointer-events: none;
+  position: absolute;
+}
+
+.finale-reveal {
+  animation: finaleReveal 900ms ease-out both;
+}
+
+@keyframes finaleScan {
+  to {
+    transform: translateY(460%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale-screen::after,
+  .finale-reveal {
+    animation: none;
+  }
+}

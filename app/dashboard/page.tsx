@@ -207,7 +207,7 @@ export default function Dashboard() {
                 PuzzleDesign - Cyril Bijoy and Team<br></br>
                 Storyline - Cyril Bijoy, S5 ECA<br></br>
                 Graphics - Gautham S H and Team<br></br>
-                Testing - Dhrishya Pradeep, S7 ECA<br></br>
+                Testing - Dhrisya Pradeep, S7 ECB<br></br>
               </p>
             </div>
 

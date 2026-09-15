@@ -88,7 +88,7 @@ export default function CCode() {
 
         <p className="mt-4 max-w-3xl text-blue-950">
           A fragment of source code has been recovered from the
-          archive. Five separate mechanisms hide five words.
+          archive. Four separate mechanisms hide four words.
           Decode them in order and reconstruct the final message.
         </p>
       </div>
@@ -160,8 +160,8 @@ export default function CCode() {
         </h2>
 
         <p className="mt-2 text-blue-950">
-          Combine the five decoded words in Section 1 through
-          Section 5, in order.
+          Combine the four decoded words in Section 1 through
+          Section 4, in order.
         </p>
       </div>
     </section>

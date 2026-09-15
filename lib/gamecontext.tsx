@@ -111,10 +111,6 @@ export function GameProvider({
     return true;
   }*/
 
-  if (loading) {
-    return null;
-  }
-
   return (
     <GameContext.Provider
       value={{

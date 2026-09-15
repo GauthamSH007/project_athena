@@ -1,21 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useGame } from "@/lib/gamecontext";
 import MemoryRestore from "./memoryrestore";
 
 type Props = {
     puzzle: number;
+    onRestoreComplete?: () => void | Promise<void>;
 };
 
-export default function AnswerBox({ puzzle }: Props) {
+export default function AnswerBox({ puzzle, onRestoreComplete }: Props) {
     const [answer, setAnswer] = useState("");
     const [message, setMessage] = useState("");
     const [success, setSuccess] = useState(false);
+    const [isError, setIsError] = useState(false);
     const { refreshProgress } = useGame();
+
+    useEffect(() => {
+        setAnswer("");
+        setMessage("");
+        setSuccess(false);
+        setIsError(false);
+    }, [puzzle]);
     
     async function verify() {
         setMessage("Checking archive...");
+        setIsError(false);
 
         try {
             const response = await fetch(
@@ -40,15 +50,18 @@ export default function AnswerBox({ puzzle }: Props) {
 
             if (data.correct) {
 
-                if (data.newlyUnlocked) {
+                if (data.newlyUnlocked || puzzle === 8) {
                     setSuccess(true);
+                    setIsError(false);
                     setMessage("🎊 The spirit accepts your answer...");
                 }else {
                     setSuccess(false);
+                    setIsError(true);
                     setMessage("❗ Memory already restored.");
                 }
             }else {
                 setSuccess(false);
+                setIsError(true);
                 setMessage(
                     data.message ??
                     "👽 The spirit rejects your answer..."
@@ -65,10 +78,12 @@ export default function AnswerBox({ puzzle }: Props) {
             <MemoryRestore
             onComplete={async () => {
                 await refreshProgress();
+                await onRestoreComplete?.();
 
                 setSuccess(false);
                 setAnswer("");
                 setMessage("");
+                setIsError(false);
                 }}
             />
         );
@@ -133,7 +148,7 @@ export default function AnswerBox({ puzzle }: Props) {
             >
                 VERIFY MEMORY
             </button>
-            <p className="mt-4 text-center text-sm text-slate-300">
+            <p className={`mt-4 text-center text-sm ${isError ? "text-red-400" : "text-slate-300"}`}>
                 {message}
             </p>
         </div>

@@ -411,10 +411,10 @@ export default function MetadataDecoder() {
 
               <center><p className="mt-5 leading-8 text-slate-300">
                 The original transmission can only be reconstructed by
-                arranging every recovered fragment according to the
+                arranging the recovered fragment of the
                 <br></br>
                 <span className="font-semibold text-emerald-400">
-                  {" "}alphabetical order of its metadata field.
+                  {" "}first four alphabetically ordered metadata field.
                 </span></p></center>
               
 

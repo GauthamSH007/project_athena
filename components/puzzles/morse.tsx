@@ -20,7 +20,7 @@ export default function Morse() {
           A corrupted transmission has been recovered from the
           archive. The message is encoded entirely in Morse.
           Decode the transmission, and recover
-          the message left by the Phantom Archivist.
+          the message left by the Phantom Ghost.
         </p>
       </div>
 

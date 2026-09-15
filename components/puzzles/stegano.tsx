@@ -18,7 +18,7 @@ export default function Stegano() {
       </div>
 
       {/* STORY */}
-      <div className="rounded-2xl border border-slate-300 bg-slate-950/50 p-7 text-slate-200">
+      {/*<div className="rounded-2xl border border-slate-300 bg-slate-950/50 p-7 text-slate-200">
 
         <p className="leading-8">
           Memory_07 opens to a single, faded black-and-white
@@ -67,7 +67,7 @@ export default function Stegano() {
           They're hidden in what everyone forgets to look at.
         </p>
 
-      </div>
+      </div>*/}
 
       {/* IMAGE */}
       <div className="overflow-hidden rounded-2xl border border-slate-300 bg-black p-4">
@@ -101,7 +101,7 @@ export default function Stegano() {
           </h2>
 
           <p className="mt-4 text-blue-950">
-            The secret isn't only in what you can see.
+            On exploring this encrypted image, you discover a hidden artifact you may use to unlock the secret behind this image.
           </p>
 
           <p className="mt-2 text-blue-950">

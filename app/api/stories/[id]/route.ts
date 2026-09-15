@@ -16,14 +16,14 @@ export async function GET(
   const { id } = await params;
   const puzzleId = Number(id);
 
-  if (!Number.isInteger(puzzleId) || puzzleId < 1 || puzzleId > 7) {
+  if (!Number.isInteger(puzzleId) || puzzleId < 1 || puzzleId > 8) {
     return Response.json({ error: "Story not found" }, { status: 404 });
   }
 
   const storiesPath = path.join(process.cwd(), "data", "Stories.txt");
   const stories = await readFile(storiesPath, "utf8");
   const chapterPattern = new RegExp(
-    `Chapter ${puzzleId}:\\s*([^\\n]+)\\n([\\s\\S]*?)(?=\\n\\s*Chapter \\d+:|$)`,
+    `Chapter ${puzzleId}:\\s*([^\\n]+)\\n([\\s\\S]*?)(?=\\n\\s*(?:Chapter \\d+:|FINALE\\b)|$)`,
     "i"
   );
   const chapter = stories.match(chapterPattern);

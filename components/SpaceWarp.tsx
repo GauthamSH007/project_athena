@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 type Star = {
   x: number;
@@ -28,6 +29,7 @@ function resetStar(star: Star, farAway = true) {
 
 export default function SpaceWarp() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -150,6 +152,10 @@ export default function SpaceWarp() {
       reducedMotion.removeEventListener("change", updateMotionPreference);
     };
   }, []);
+
+  if (pathname === "/the-finale") {
+    return null;
+  }
 
   return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0" />;
 }
