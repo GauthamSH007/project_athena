@@ -8,8 +8,8 @@ export default nextConfig;
 
 // next.config.js
 module.exports = {
-  allowedDevOrigins: ['192.168.0.246'],
+  allowedDevOrigins: ['192.168.11.76'],
 }
 
 
-//devIndicators: false,
+devIndicators: false
